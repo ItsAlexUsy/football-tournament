@@ -151,7 +151,7 @@
   .tab-btn { flex:1; padding:10px; background:#1c2a1c; border:2px solid #3a4a3a; color:#eee; border-radius:10px; cursor:pointer; font-size:14px; font-weight:bold; margin:0; }
   .tab-btn.selected { background:#2e7d32; border-color:#7CFC00; color:#fff; }
   
-  .sync-badge { position:fixed; top:10px; right:10px; background:#00897b; color:#fff; padding:4px 10px; border-radius:20px; font-size:11px; font-weight:bold; z-index:200; display:none; }
+  .sync-badge { position:fixed; top:10px; right:10px; background:#00897b; color:#fff; padding:6px 12px; border-radius:20px; font-size:12px; font-weight:bold; z-index:200; display:none; box-shadow:0 2px 6px rgba(0,0,0,0.4); }
 </style>
 </head>
 <body>
@@ -172,11 +172,10 @@
   <div id="authError" style="color:#ff5252;text-align:center;font-size:13px;margin-top:10px;"></div>
 </div>
 
-<!-- ОСТАЛЬНЫЕ ЭКРАНЫ (скрыты до входа) -->
+<!-- ОСТАЛЬНЫЕ ЭКРАНЫ -->
 <div id="appContainer" class="hidden">
   <div class="sync-badge" id="codeBadge" style="display:block;background:#e65100;" onclick="copyCode()"></div>
 
-  <!-- ЭКРАН 1: СЕЗОНЫ -->
   <div id="seasonsScreen" class="seasons-screen">
     <div class="seasons-header">
       <div class="seasons-title">📚 Мои сезоны</div>
@@ -192,7 +191,6 @@
     </div>
   </div>
 
-  <!-- ЭКРАН БЫСТРЫЕ ИГРЫ -->
   <div id="quickGamesScreen" class="seasons-screen hidden">
     <div class="seasons-header">
       <button class="btn-cancel" onclick="backToSeasons()" style="width:auto;padding:8px 12px;margin:0;">← Назад</button>
@@ -206,7 +204,6 @@
     </div>
   </div>
 
-  <!-- ЭКРАН ДНИ СЕЗОНА -->
   <div id="daysScreen" class="seasons-screen hidden">
     <div class="seasons-header">
       <button class="btn-cancel" onclick="backToSeasons()" style="width:auto;padding:8px 12px;margin:0;flex-shrink:0;">← Назад</button>
@@ -223,7 +220,6 @@
     </div>
   </div>
 
-  <!-- ЭКРАН НАСТРОЙКИ -->
   <div id="setupScreen" class="setup-screen hidden">
     <div class="big-title">⚽ <span id="setupTitle">Новый сезон</span></div>
     <div class="subtitle" id="setupSubtitle"></div>
@@ -269,7 +265,6 @@
     </div>
   </div>
 
-  <!-- ЭКРАН ТУРНИРА -->
   <div id="tournamentScreen" class="hidden">
     <h1 id="mainTitle">⚽ Турнир</h1>
     <div id="mainDate" style="text-align:center; color:#aaa; font-size:14px; margin:0 0 6px;"></div>
@@ -344,7 +339,6 @@
     </div>
   </div>
 
-  <!-- АРХИВ -->
   <div id="archiveScreen" class="seasons-screen hidden">
     <div class="seasons-header">
       <div class="seasons-title">🗄 Архив</div>
@@ -537,7 +531,6 @@
   </div>
 </div>
 
-<!-- FIREBASE -->
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-app.js";
 import { getAuth, signInAnonymously, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-auth.js";
@@ -560,9 +553,7 @@ const db = getDatabase(fbApp);
 let currentTeamCode = null;
 let teamRef = null;
 let isSyncing = false;
-let pendingSave = false;
 
-// Элементы
 const authScreen = document.getElementById('authScreen');
 const appContainer = document.getElementById('appContainer');
 const authError = document.getElementById('authError');
@@ -594,12 +585,13 @@ function initSync() {
   authError.textContent = "";
   authScreen.classList.add('hidden');
   appContainer.classList.remove('hidden');
-  codeBadge.textContent = "Код: " + currentTeamCode + " (нажмите, чтобы скопировать)";
+  codeBadge.textContent = "Код: " + currentTeamCode + " (копировать)";
   
   teamRef = ref(db, 'teams/' + currentTeamCode);
   
+  // Слушаем изменения
   onValue(teamRef, (snapshot) => {
-    if (isSyncing) return; // Игнорируем, если мы сами только что сохранили
+    if (isSyncing) return; 
     const data = snapshot.val();
     if (data) {
       app = data;
@@ -610,41 +602,37 @@ function initSync() {
     }
     initAppUI();
   });
-  
-  showSyncBadge("Синхронизировано");
 }
 
 function saveToCloud() {
   if (!teamRef) return;
   isSyncing = true;
-  showSyncBadge("Сохранение...");
+  showSyncBadge("Сохранение...", "#00897b");
+  // Отправляем данные в Firebase
   set(teamRef, app).then(() => {
-    showSyncBadge("Сохранено");
+    showSyncBadge("Сохранено", "#2e7d32");
     setTimeout(() => { isSyncing = false; }, 1000);
   }).catch(err => {
-    showSyncBadge("Ошибка сохранения");
+    console.error(err);
+    showSyncBadge("Ошибка сети!", "#c62828");
     isSyncing = false;
   });
 }
 
-function showSyncBadge(text) {
+function showSyncBadge(text, color) {
   syncBadge.textContent = text;
+  syncBadge.style.background = color;
   syncBadge.style.display = 'block';
-  if (text === "Сохранено" || text === "Синхронизировано") {
+  if (text === "Сохранено") {
     setTimeout(() => { syncBadge.style.display = 'none'; }, 2000);
   }
 }
 
-// Переопределяем функцию persistApp для работы с облаком
 window.persistApp = () => { saveToCloud(); };
 
-// --- ДАЛЬШЕ ИДЕТ ВАШ СТАРЫЙ КОД ---
+// --- ИГРОВАЯ ЛОГИКА ---
 
-const DEFAULT_NAMES = {
-  2: ['Лимоны', 'Апельсины'],
-  3: ['Лимоны', 'Апельсины', 'Баклажаны'],
-  4: ['Лимоны', 'Апельсины', 'Баклажаны', 'Фрукты']
-};
+const DEFAULT_NAMES = { 2: ['Лимоны', 'Апельсины'], 3: ['Лимоны', 'Апельсины', 'Баклажаны'], 4: ['Лимоны', 'Апельсины', 'Баклажаны', 'Фрукты'] };
 const COLOR_PALETTE = [
   { name: 'Жёлтый', hex: '#FFD93D' }, { name: 'Оранжевый', hex: '#FF8C42' },
   { name: 'Фиолетовый', hex: '#9B59B6' }, { name: 'Розовый', hex: '#FF6FB5' },
@@ -662,10 +650,8 @@ let isQuickMode = false;
 let uiInitialized = false;
 
 function formatTime(s) { s = Math.max(0,s); const m = Math.floor(s/60); const sec = s%60; return String(m).padStart(2,'0')+':'+String(sec).padStart(2,'0'); }
-
-// ... (здесь ваш код из предыдущего файла, начиная с let timerRemaining = 0 ... до конца) ...
-
 let timerRemaining = 0, timerRunning = false, timerPaused = false, timerHalf = 1, timerInterval = null;
+
 function updateTimerDisplay() { const el = document.getElementById('timerDisplay'); if (el) el.textContent = formatTime(timerRemaining); }
 function getDurationSettings() { return (currentSeason && currentSeason.settings && currentSeason.settings.duration) || { timeMode: 'time', minutes: 15, halves: 2 }; }
 function resetTimerToSettings() {
@@ -769,10 +755,7 @@ function renderSeasonsList() {
     `;
   }).join('');
 }
-function formatDateRu(iso) {
-  if (!iso) return '';
-  const [y,m,d] = iso.split('-'); return `${d}.${m}.${y}`;
-}
+function formatDateRu(iso) { if (!iso) return ''; const [y,m,d] = iso.split('-'); return `${d}.${m}.${y}`; }
 
 window.openSeasonCard = (id) => {
   const s = app.seasons.find(x => x.id === id);
@@ -1964,9 +1947,6 @@ function fallbackDownload(dataUrl, fileName) {
 }
 
 function initAppUI() {
-  if (!uiInitialized) {
-    uiInitialized = true;
-  }
   if (app.currentSeasonId) {
     const s = app.seasons.find(x => x.id === app.currentSeasonId);
     if (s && s.status !== 'archived') {
@@ -1980,6 +1960,7 @@ function initAppUI() {
   }
   showSeasonsScreen();
 }
+
 </script>
 </body>
 </html>
