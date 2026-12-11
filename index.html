@@ -151,14 +151,16 @@
   .tab-btn { flex:1; padding:10px; background:#1c2a1c; border:2px solid #3a4a3a; color:#eee; border-radius:10px; cursor:pointer; font-size:14px; font-weight:bold; margin:0; }
   .tab-btn.selected { background:#2e7d32; border-color:#7CFC00; color:#fff; }
   
-  .sync-badge { position:fixed; top:60px; left:50%; transform:translateX(-50%); background:#00897b; color:#fff; padding:8px 16px; border-radius:20px; font-size:13px; font-weight:bold; z-index:999; display:none; box-shadow:0 4px 12px rgba(0,0,0,0.6); text-align:center; max-width:90%; word-wrap:break-word;}
-  .debug-btn { position:fixed; bottom:10px; right:10px; background:#333; color:#fff; border:none; padding:5px 10px; font-size:10px; border-radius:4px; z-index:1000; opacity:0.5; cursor:pointer;}
+  .sync-badge { position:fixed; top:10px; left:50%; transform:translateX(-50%); background:#00897b; color:#fff; padding:8px 16px; border-radius:20px; font-size:13px; font-weight:bold; z-index:999; display:none; box-shadow:0 4px 12px rgba(0,0,0,0.6); text-align:center; max-width:90%; word-wrap:break-word;}
+  
+  /* Новая кнопка "Код" */
+  .key-btn { position:fixed; bottom:10px; left:10px; background:#1565c0; color:#fff; border:none; padding:10px 16px; font-size:14px; font-weight:bold; border-radius:20px; z-index:1000; cursor:pointer; box-shadow:0 2px 6px rgba(0,0,0,0.5); }
 </style>
 </head>
 <body>
 
 <div class="sync-badge" id="syncBadge">Синхронизация...</div>
-<button class="debug-btn" onclick="showLog()">📋 Лог</button>
+<button class="key-btn" id="keyBtn" onclick="showTeamCode()" style="display:none;">🔑 Код</button>
 
 <div id="authScreen" class="setup-screen">
   <div class="big-title" style="margin-top:60px;">⚽ Футбол</div>
@@ -174,8 +176,6 @@
 </div>
 
 <div id="appContainer" class="hidden">
-  <div class="sync-badge" id="codeBadge" style="display:block;background:#e65100; top:10px;" onclick="copyCode()"></div>
-
   <div id="seasonsScreen" class="seasons-screen">
     <div class="seasons-header">
       <div class="seasons-title">📚 Мои сезоны</div>
@@ -352,7 +352,6 @@
   </div>
 </div>
 
-<!-- МОДАЛКИ (без изменений, они скрыты в конце) -->
 <div class="modal-bg" id="newSeasonBg"><div class="modal"><h2>Новый сезон</h2><label>Название сезона</label><input type="text" id="nsName" maxlength="60" placeholder="Например, Лето 2026"><label>Тип сезона</label><div class="mode-switch" style="margin-bottom:10px;"><button class="mode-btn selected" id="nsTypeTraining" onclick="selectNewSeasonType('training')">🏃 Тренировка</button><button class="mode-btn" id="nsTypeTournament" onclick="selectNewSeasonType('tournament')">🏆 Турнир</button></div><label>Дата начала</label><input type="date" id="nsDate"><div class="modal-btns"><button class="btn-cancel" onclick="closeNewSeasonModal()">Отмена</button><button onclick="createSeason()">Создать</button></div></div></div>
 <div class="modal-bg" id="quickDayTypeBg"><div class="modal"><h2>⚡ Быстрый день</h2><label>Тип</label><div class="mode-switch" style="margin-bottom:10px;"><button class="mode-btn selected" id="qdtTraining" onclick="selectQuickDayType('training')">🏃 Тренировка</button><button class="mode-btn" id="qdtTournament" onclick="selectQuickDayType('tournament')">🏆 Турнир</button></div><div class="modal-btns"><button class="btn-cancel" onclick="closeQuickDayType()">Отмена</button><button onclick="confirmQuickDayType()">Далее →</button></div></div></div>
 <div class="modal-bg" id="newDayBg"><div class="modal"><h2>Новый день</h2><label>Дата</label><input type="date" id="ndDate"><div class="modal-btns"><button class="btn-cancel" onclick="closeNewDayModal()">Отмена</button><button onclick="createDay()">Создать</button></div></div></div>
@@ -390,23 +389,17 @@ const db = getDatabase(fbApp);
 let currentTeamCode = null;
 let teamRef = null;
 let isSyncing = false;
-let logMessages = [];
 
-window.showLog = () => {
-  alert("Лог событий:\n\n" + logMessages.join("\n"));
+window.showTeamCode = () => {
+  alert("Код вашей команды: " + currentTeamCode + "\nСкопируйте его, чтобы друзья могли подключиться.");
 };
-
-function log(msg) {
-  console.log(msg);
-  logMessages.push(new Date().toLocaleTimeString() + ": " + msg);
-}
 
 const authScreen = document.getElementById('authScreen');
 const appContainer = document.getElementById('appContainer');
 const authError = document.getElementById('authError');
 const joinCodeInput = document.getElementById('joinCodeInput');
-const codeBadge = document.getElementById('codeBadge');
 const syncBadge = document.getElementById('syncBadge');
+const keyBtn = document.getElementById('keyBtn');
 
 window.joinTeam = () => {
   const code = joinCodeInput.value.trim().toUpperCase();
@@ -423,49 +416,35 @@ window.createTeam = () => {
   initSync();
 };
 
-window.copyCode = () => {
-  navigator.clipboard.writeText(currentTeamCode);
-  alert("Код команды скопирован: " + currentTeamCode);
-};
-
 async function initSync() {
-  log("Попытка входа...");
-  showSyncBadge("Вход в Firebase...", "#00897b", 0);
+  showSyncBadge("Вход...", "#00897b", 0);
   try {
     await signInAnonymously(auth);
-    log("Вход успешен. Подключение к базе...");
-    
     authScreen.classList.add('hidden');
     appContainer.classList.remove('hidden');
-    codeBadge.textContent = "Код: " + currentTeamCode + " (копировать)";
-    showSyncBadge("Подключение к базе...", "#00897b", 0);
+    keyBtn.style.display = 'block';
+    showSyncBadge("Загрузка...", "#00897b", 0);
 
     teamRef = ref(db, 'teams/' + currentTeamCode);
     
     onValue(teamRef, (snapshot) => {
       if (isSyncing) return; 
-      log("Данные получены из Firebase");
       const data = snapshot.val();
       if (data) {
         app = data;
         if (!app.quickArchive) app.quickArchive = [];
       } else {
-        log("База пуста, создаем новую структуру");
         if (!app.seasons) app = { seasons: [], quickArchive: [], currentSeasonId: null };
         saveToCloud();
       }
       initAppUI();
-      showSyncBadge("Синхронизировано", "#2e7d32", 2000);
+      showSyncBadge("Готово", "#2e7d32", 1500);
     }, (error) => {
-      log("Ошибка чтения: " + error.message);
-      showSyncBadge("Ошибка чтения: " + error.message, "#c62828", 10000);
+      showSyncBadge("Ошибка чтения", "#c62828", 5000);
     });
   } catch (error) {
-    log("Ошибка входа: " + error.message);
-    showSyncBadge("Ошибка входа: " + error.message, "#c62828", 10000);
-    authError.textContent = "Ошибка входа: " + error.message;
-    authScreen.classList.remove('hidden');
-    appContainer.classList.add('hidden');
+    showSyncBadge("Ошибка входа", "#c62828", 5000);
+    authError.textContent = "Ошибка: " + error.message;
   }
 }
 
@@ -475,12 +454,10 @@ function saveToCloud() {
   showSyncBadge("Сохранение...", "#00897b", 0);
   
   set(teamRef, app).then(() => {
-    log("Данные успешно сохранены");
-    showSyncBadge("Сохранено", "#2e7d32", 2000);
+    showSyncBadge("Сохранено", "#2e7d32", 1500);
     setTimeout(() => { isSyncing = false; }, 1000);
   }).catch(err => {
-    log("Ошибка записи: " + err.message);
-    showSyncBadge("Ошибка записи: " + err.message, "#c62828", 10000);
+    showSyncBadge("Ошибка записи", "#c62828", 5000);
     isSyncing = false;
   });
 }
@@ -497,7 +474,6 @@ function showSyncBadge(text, color, timeout) {
 window.persistApp = () => { saveToCloud(); };
 
 // --- ИГРОВАЯ ЛОГИКА ---
-
 const DEFAULT_NAMES = { 2: ['Лимоны', 'Апельсины'], 3: ['Лимоны', 'Апельсины', 'Баклажаны'], 4: ['Лимоны', 'Апельсины', 'Баклажаны', 'Фрукты'] };
 const COLOR_PALETTE = [
   { name: 'Жёлтый', hex: '#FFD93D' }, { name: 'Оранжевый', hex: '#FF8C42' },
