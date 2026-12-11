@@ -31,19 +31,12 @@
   .match-teams .score-big { color:#7CFC00; font-size:20px; }
   .match-teams .dot { display:inline-block; width:9px; height:9px; border-radius:50%; margin-right:5px; vertical-align:middle; border:1px solid rgba(255,255,255,.4); }
   .match-actions { display:flex; gap:10px; align-items:center; }
-  .icon-btn {
-    width:34px; height:34px; padding:0; margin:0; border-radius:8px; background:transparent;
-    border:1.5px solid #7CFC00; color:#7CFC00; font-size:16px; cursor:pointer; display:flex;
-    align-items:center; justify-content:center; font-weight:bold;
-  }
+  .icon-btn { width:34px; height:34px; padding:0; margin:0; border-radius:8px; background:transparent; border:1.5px solid #7CFC00; color:#7CFC00; font-size:16px; cursor:pointer; display:flex; align-items:center; justify-content:center; font-weight:bold; }
   .icon-btn:active { background:rgba(124,252,0,0.15); }
   .icon-btn.delete { border-color:#ff5252; color:#ff5252; width:28px; height:28px; border-radius:6px; font-size:15px; margin-left:6px; }
 
   .events { margin-top:6px; display:flex; flex-direction:column; gap:4px; }
-  .event-row {
-    display:flex; align-items:center; gap:6px; padding:4px 6px; background:#0f1a0f;
-    border-radius:6px; border:1px solid #2e3e2e; cursor:pointer; font-size:12px;
-  }
+  .event-row { display:flex; align-items:center; gap:6px; padding:4px 6px; background:#0f1a0f; border-radius:6px; border:1px solid #2e3e2e; cursor:pointer; font-size:12px; }
   .icon-goal { color:#7CFC00; }
   .icon-assist { color:#FFD93D; }
 
@@ -68,42 +61,19 @@
   .seasons-header { display:flex; justify-content:space-between; align-items:center; margin-bottom: 16px; gap: 8px; }
   .seasons-title { font-size: 20px; color:#7CFC00; font-weight: bold; flex: 1; }
   .header-btns { display: flex; gap: 8px; flex-shrink: 0; }
-  .add-season-btn {
-    width: 44px; height: 44px; border-radius: 50%; background: #2e7d32; color:#fff;
-    font-size: 26px; padding:0; margin:0; border:none; cursor:pointer; display:flex;
-    align-items:center; justify-content:center; box-shadow: 0 2px 8px rgba(46,125,50,.5);
-  }
-  .quick-day-btn {
-    width: 44px; height: 44px; border-radius: 50%; background: #e65100; color:#fff;
-    font-size: 20px; padding:0; margin:0; border:none; cursor:pointer; display:flex;
-    align-items:center; justify-content:center; box-shadow: 0 2px 8px rgba(230,81,0,.5);
-  }
-  .season-card {
-    background:#1c2a1c; border-radius:12px; padding:12px 14px; margin-bottom:10px;
-    border-left: 4px solid #7CFC00; position: relative;
-  }
+  .add-season-btn { width: 44px; height: 44px; border-radius: 50%; background: #2e7d32; color:#fff; font-size: 26px; padding:0; margin:0; border:none; cursor:pointer; display:flex; align-items:center; justify-content:center; box-shadow: 0 2px 8px rgba(46,125,50,.5); }
+  .quick-day-btn { width: 44px; height: 44px; border-radius: 50%; background: #e65100; color:#fff; font-size: 20px; padding:0; margin:0; border:none; cursor:pointer; display:flex; align-items:center; justify-content:center; box-shadow: 0 2px 8px rgba(230,81,0,.5); }
+  .season-card { background:#1c2a1c; border-radius:12px; padding:12px 14px; margin-bottom:10px; border-left: 4px solid #7CFC00; position: relative; }
   .season-card.archived { border-left-color: #555; opacity: 0.85; }
   .season-card.finished { border-left-color: #FFD93D; }
   .season-title { font-size: 16px; color:#fff; font-weight: bold; margin-bottom: 4px; padding-right: 30px; }
   .season-meta { font-size: 12px; color:#888; margin-bottom: 6px; }
   .season-info { font-size: 12px; color:#aaa; }
-  .season-menu-btn {
-    position: absolute; top: 10px; right: 10px;
-    width: 32px; height: 32px; background: transparent; border: none; color:#7CFC00;
-    font-size: 20px; padding:0; margin:0; cursor:pointer;
-    z-index: 3;
-  }
+  .season-menu-btn { position: absolute; top: 10px; right: 10px; width: 32px; height: 32px; background: transparent; border: none; color:#7CFC00; font-size: 20px; padding:0; margin:0; cursor:pointer; z-index: 3; }
   .season-menu-btn.archive-del { color:#ff5252; font-size:18px; }
   .season-card:active { background: #223a22; }
-  .bottom-btns {
-    position: fixed; bottom: 16px; left: 0; right: 0; display: flex; gap: 12px;
-    justify-content: center; z-index: 50; padding: 0 16px;
-  }
-  .fab-btn {
-    height: 52px; padding: 0 16px; border-radius: 26px; color:#fff; border:none;
-    cursor:pointer; display: flex; align-items: center; justify-content: center; gap: 6px;
-    font-size: 14px; font-weight: bold; box-shadow: 0 4px 12px rgba(0,0,0,.5);
-  }
+  .bottom-btns { position: fixed; bottom: 16px; left: 0; right: 0; display: flex; gap: 12px; justify-content: center; z-index: 50; padding: 0 16px; }
+  .fab-btn { height: 52px; padding: 0 16px; border-radius: 26px; color:#fff; border:none; cursor:pointer; display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 14px; font-weight: bold; box-shadow: 0 4px 12px rgba(0,0,0,.5); }
   .fab-quick { background: #e65100; }
   .fab-archive { background: #1565c0; }
   .empty-state { text-align:center; color:#666; padding: 40px 20px; font-size: 14px; }
@@ -168,37 +138,11 @@
   .pitch-arc.left { left:14%; border-left:none; }
   .pitch-arc.right { right:14%; border-right:none; }
 
-  .timer-overlay {
-    position:absolute; top:4px; left:50%; transform:translateX(-50%);
-    font-family: 'Arial Black', 'Arial', sans-serif;
-    font-size: 72px; font-weight: 900; letter-spacing: 4px;
-    color: transparent;
-    -webkit-text-stroke: 1.2px #ffffff;
-    -webkit-text-fill-color: rgba(0,0,0,0.55);
-    padding: 0 12px;
-    pointer-events: none;
-    z-index: 5;
-    line-height: 1;
-  }
-  .half-label {
-    position:absolute; top:8px; left:8px;
-    font-size: 13px; font-weight: bold;
-    color: #fff;
-    background: rgba(0,0,0,0.5);
-    padding: 4px 10px;
-    border-radius: 6px;
-    border: 1px solid rgba(255,255,255,0.6);
-    z-index: 5;
-    pointer-events: none;
-  }
-  @media (max-width: 400px) {
-    .timer-overlay { font-size: 56px; -webkit-text-stroke: 1px #fff; letter-spacing: 3px; }
-  }
+  .timer-overlay { position:absolute; top:4px; left:50%; transform:translateX(-50%); font-family: 'Arial Black', 'Arial', sans-serif; font-size: 72px; font-weight: 900; letter-spacing: 4px; color: transparent; -webkit-text-stroke: 1.2px #ffffff; -webkit-text-fill-color: rgba(0,0,0,0.55); padding: 0 12px; pointer-events: none; z-index: 5; line-height: 1; }
+  .half-label { position:absolute; top:8px; left:8px; font-size: 13px; font-weight: bold; color: #fff; background: rgba(0,0,0,0.5); padding: 4px 10px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.6); z-index: 5; pointer-events: none; }
+  @media (max-width: 400px) { .timer-overlay { font-size: 56px; -webkit-text-stroke: 1px #fff; letter-spacing: 3px; } }
   .timer-controls { display:grid; grid-template-columns: 1fr 1fr; gap:8px; margin-top:10px; }
-  .timer-btn {
-    padding: 12px; font-size: 15px; font-weight: bold; border-radius: 10px; margin:0;
-    background: #0f1a0f; border: 2px solid #7CFC00; color: #7CFC00;
-  }
+  .timer-btn { padding: 12px; font-size: 15px; font-weight: bold; border-radius: 10px; margin:0; background: #0f1a0f; border: 2px solid #7CFC00; color: #7CFC00; }
   .timer-btn.paused { border-color: #FFD93D; color: #FFD93D; }
   .timer-btn:disabled { opacity: 0.4; }
   .fix-btn { margin-top:10px; background:#00897b; font-size:17px; padding:14px; }
@@ -206,189 +150,212 @@
   .tabs { display:flex; gap:8px; margin-bottom:14px; }
   .tab-btn { flex:1; padding:10px; background:#1c2a1c; border:2px solid #3a4a3a; color:#eee; border-radius:10px; cursor:pointer; font-size:14px; font-weight:bold; margin:0; }
   .tab-btn.selected { background:#2e7d32; border-color:#7CFC00; color:#fff; }
+  
+  .sync-badge { position:fixed; top:10px; right:10px; background:#00897b; color:#fff; padding:4px 10px; border-radius:20px; font-size:11px; font-weight:bold; z-index:200; display:none; }
 </style>
 </head>
 <body>
 
-<!-- ЭКРАН 1: СЕЗОНЫ -->
-<div id="seasonsScreen" class="seasons-screen">
-  <div class="seasons-header">
-    <div class="seasons-title">📚 Мои сезоны</div>
-    <div class="header-btns">
-      <button class="quick-day-btn" onclick="openQuickDayType()" title="Быстрый день">⚡</button>
-      <button class="add-season-btn" onclick="openNewSeasonModal()" title="Новый сезон">+</button>
-    </div>
+<div class="sync-badge" id="syncBadge">Синхронизация...</div>
+
+<!-- ЭКРАН АВТОРИЗАЦИИ -->
+<div id="authScreen" class="setup-screen">
+  <div class="big-title" style="margin-top:60px;">⚽ Футбол</div>
+  <div class="subtitle">Общие данные для всей команды</div>
+  <div class="card">
+    <label>У вас уже есть код команды?</label>
+    <input type="text" id="joinCodeInput" placeholder="Введите код (например, A1B2C3)" maxlength="6" style="text-transform:uppercase;">
+    <button onclick="joinTeam()" style="background:#00897b;">Войти по коду</button>
+    <div style="text-align:center;margin:15px 0;color:#888;">— или —</div>
+    <button onclick="createTeam()">Создать новую команду</button>
   </div>
-  <div id="seasonsList"></div>
-  <div class="bottom-btns">
-    <button class="fab-btn fab-quick" onclick="openQuickGamesScreen()">⚡ Быстрые</button>
-    <button class="fab-btn fab-archive" onclick="openArchive()">🗄 Архив</button>
-  </div>
+  <div id="authError" style="color:#ff5252;text-align:center;font-size:13px;margin-top:10px;"></div>
 </div>
 
-<!-- ЭКРАН БЫСТРЫЕ ИГРЫ -->
-<div id="quickGamesScreen" class="seasons-screen hidden">
-  <div class="seasons-header">
-    <button class="btn-cancel" onclick="backToSeasons()" style="width:auto;padding:8px 12px;margin:0;">← Назад</button>
-    <div class="seasons-title" style="font-size:16px;text-align:center;">⚡ Быстрые игры</div>
-    <button class="quick-day-btn" onclick="openQuickDayType()" title="Новый быстрый день">+</button>
-  </div>
-  <div id="quickGamesInfo" style="text-align:center;color:#888;font-size:12px;margin-bottom:14px;"></div>
-  <div id="quickGamesList"></div>
-  <div style="margin-top:20px;">
-    <button onclick="exportStatsQuick()" style="background:#00897b;">📊 Статистика</button>
-  </div>
-</div>
+<!-- ОСТАЛЬНЫЕ ЭКРАНЫ (скрыты до входа) -->
+<div id="appContainer" class="hidden">
+  <div class="sync-badge" id="codeBadge" style="display:block;background:#e65100;" onclick="copyCode()"></div>
 
-<!-- ЭКРАН ДНИ СЕЗОНА -->
-<div id="daysScreen" class="seasons-screen hidden">
-  <div class="seasons-header">
-    <button class="btn-cancel" onclick="backToSeasons()" style="width:auto;padding:8px 12px;margin:0;flex-shrink:0;">← Назад</button>
-    <div class="seasons-title" style="font-size:16px;text-align:center;">📅 Дни</div>
-    <button class="add-season-btn" onclick="openNewDayModal()" id="addDayBtn">+</button>
-  </div>
-  <div id="daysTitle" style="text-align:center;color:#7CFC00;font-size:14px;margin-bottom:6px;"></div>
-  <div id="daysMeta" style="text-align:center;color:#888;font-size:12px;margin-bottom:14px;"></div>
-  <div id="daysList"></div>
-  <div style="margin-top:20px;">
-    <button onclick="exportSeasonTable()" style="background:#00897b;">📸 Таблица сезона</button>
-    <button onclick="exportStats()" style="background:#00897b;">📊 Статистика сезона</button>
-    <button onclick="finishSeasonFromDays()" style="background:#e65100;" id="finishSeasonBtn">🏁 Завершить сезон</button>
-  </div>
-</div>
-
-<!-- ЭКРАН 2: НАСТРОЙКА -->
-<div id="setupScreen" class="setup-screen hidden">
-  <div class="big-title">⚽ <span id="setupTitle">Новый сезон</span></div>
-  <div class="subtitle" id="setupSubtitle"></div>
-  <div id="step1" class="card">
-    <label>Сколько команд играет?</label>
-    <div class="team-counts">
-      <button class="count-btn" data-count="2" onclick="selectCount(2)">2</button>
-      <button class="count-btn" data-count="3" onclick="selectCount(3)">3</button>
-      <button class="count-btn" data-count="4" onclick="selectCount(4)">4</button>
-    </div>
-    <div class="time-block">
-      <div class="time-title">⏱ Время</div>
-      <div class="time-mode-switch">
-        <button class="time-mode-btn" id="timeModeGame" onclick="selectTimeMode('game')">🎮 Игра</button>
-        <button class="time-mode-btn selected" id="timeModeTime" onclick="selectTimeMode('time')">⏸ Тайм</button>
+  <!-- ЭКРАН 1: СЕЗОНЫ -->
+  <div id="seasonsScreen" class="seasons-screen">
+    <div class="seasons-header">
+      <div class="seasons-title">📚 Мои сезоны</div>
+      <div class="header-btns">
+        <button class="quick-day-btn" onclick="openQuickDayType()" title="Быстрый день">⚡</button>
+        <button class="add-season-btn" onclick="openNewSeasonModal()" title="Новый сезон">+</button>
       </div>
-      <div class="duration-item">
-        <label id="durLabel">Длительность тайма (мин) · 2 тайма</label>
-        <div class="stepper">
-          <button onclick="stepDuration(-1)">−</button>
-          <input type="number" id="durValue" min="1" max="120" value="15" inputmode="numeric">
-          <button onclick="stepDuration(1)">+</button>
+    </div>
+    <div id="seasonsList"></div>
+    <div class="bottom-btns">
+      <button class="fab-btn fab-quick" onclick="openQuickGamesScreen()">⚡ Быстрые</button>
+      <button class="fab-btn fab-archive" onclick="openArchive()">🗄 Архив</button>
+    </div>
+  </div>
+
+  <!-- ЭКРАН БЫСТРЫЕ ИГРЫ -->
+  <div id="quickGamesScreen" class="seasons-screen hidden">
+    <div class="seasons-header">
+      <button class="btn-cancel" onclick="backToSeasons()" style="width:auto;padding:8px 12px;margin:0;">← Назад</button>
+      <div class="seasons-title" style="font-size:16px;text-align:center;">⚡ Быстрые игры</div>
+      <button class="quick-day-btn" onclick="openQuickDayType()" title="Новый быстрый день">+</button>
+    </div>
+    <div id="quickGamesInfo" style="text-align:center;color:#888;font-size:12px;margin-bottom:14px;"></div>
+    <div id="quickGamesList"></div>
+    <div style="margin-top:20px;">
+      <button onclick="exportStatsQuick()" style="background:#00897b;">📊 Статистика</button>
+    </div>
+  </div>
+
+  <!-- ЭКРАН ДНИ СЕЗОНА -->
+  <div id="daysScreen" class="seasons-screen hidden">
+    <div class="seasons-header">
+      <button class="btn-cancel" onclick="backToSeasons()" style="width:auto;padding:8px 12px;margin:0;flex-shrink:0;">← Назад</button>
+      <div class="seasons-title" style="font-size:16px;text-align:center;">📅 Дни</div>
+      <button class="add-season-btn" onclick="openNewDayModal()" id="addDayBtn">+</button>
+    </div>
+    <div id="daysTitle" style="text-align:center;color:#7CFC00;font-size:14px;margin-bottom:6px;"></div>
+    <div id="daysMeta" style="text-align:center;color:#888;font-size:12px;margin-bottom:14px;"></div>
+    <div id="daysList"></div>
+    <div style="margin-top:20px;">
+      <button onclick="exportSeasonTable()" style="background:#00897b;">📸 Таблица сезона</button>
+      <button onclick="exportStats()" style="background:#00897b;">📊 Статистика сезона</button>
+      <button onclick="finishSeasonFromDays()" style="background:#e65100;" id="finishSeasonBtn">🏁 Завершить сезон</button>
+    </div>
+  </div>
+
+  <!-- ЭКРАН НАСТРОЙКИ -->
+  <div id="setupScreen" class="setup-screen hidden">
+    <div class="big-title">⚽ <span id="setupTitle">Новый сезон</span></div>
+    <div class="subtitle" id="setupSubtitle"></div>
+    <div id="step1" class="card">
+      <label>Сколько команд играет?</label>
+      <div class="team-counts">
+        <button class="count-btn" data-count="2" onclick="selectCount(2)">2</button>
+        <button class="count-btn" data-count="3" onclick="selectCount(3)">3</button>
+        <button class="count-btn" data-count="4" onclick="selectCount(4)">4</button>
+      </div>
+      <div class="time-block">
+        <div class="time-title">⏱ Время</div>
+        <div class="time-mode-switch">
+          <button class="time-mode-btn" id="timeModeGame" onclick="selectTimeMode('game')">🎮 Игра</button>
+          <button class="time-mode-btn selected" id="timeModeTime" onclick="selectTimeMode('time')">⏸ Тайм</button>
         </div>
-        <div class="unit" id="durUnit">по умолчанию: 2 тайма</div>
+        <div class="duration-item">
+          <label id="durLabel">Длительность тайма (мин) · 2 тайма</label>
+          <div class="stepper">
+            <button onclick="stepDuration(-1)">−</button>
+            <input type="number" id="durValue" min="1" max="120" value="15" inputmode="numeric">
+            <button onclick="stepDuration(1)">+</button>
+          </div>
+          <div class="unit" id="durUnit">по умолчанию: 2 тайма</div>
+        </div>
+      </div>
+      <button onclick="goToNames()" id="toNamesBtn" style="background:#2e7d32; margin-top:14px;" disabled>Далее →</button>
+      <button class="btn-cancel" onclick="backToSeasons()" style="margin-top:6px;">← Отмена</button>
+    </div>
+    <div id="step2" class="card hidden">
+      <label>Названия команд</label>
+      <div id="twoTeamChoice" class="hidden">
+        <div class="choice-block">
+          <button class="choice-btn" onclick="chooseTwoTeamMode('standard')" id="choiceStandard">🍋 Стандартные: Лимоны и Апельсины</button>
+          <button class="choice-btn" onclick="chooseTwoTeamMode('custom')" id="choiceCustom">✏️ Ввести свои названия</button>
+        </div>
+      </div>
+      <div id="nameInputs"></div>
+      <div class="modal-btns">
+        <button class="btn-cancel" onclick="backToCount()">← Назад</button>
+        <button onclick="startSeasonPlay()">Сохранить</button>
       </div>
     </div>
-    <button onclick="goToNames()" id="toNamesBtn" style="background:#2e7d32; margin-top:14px;" disabled>Далее →</button>
-    <button class="btn-cancel" onclick="backToSeasons()" style="margin-top:6px;">← Отмена</button>
   </div>
-  <div id="step2" class="card hidden">
-    <label>Названия команд</label>
-    <div id="twoTeamChoice" class="hidden">
-      <div class="choice-block">
-        <button class="choice-btn" onclick="chooseTwoTeamMode('standard')" id="choiceStandard">🍋 Стандартные: Лимоны и Апельсины</button>
-        <button class="choice-btn" onclick="chooseTwoTeamMode('custom')" id="choiceCustom">✏️ Ввести свои названия</button>
-      </div>
-    </div>
-    <div id="nameInputs"></div>
-    <div class="modal-btns">
-      <button class="btn-cancel" onclick="backToCount()">← Назад</button>
-      <button onclick="startSeasonPlay()">Сохранить</button>
-    </div>
-  </div>
-</div>
 
-<!-- ЭКРАН 3: ДЕНЬ (турнир) -->
-<div id="tournamentScreen" class="hidden">
-  <h1 id="mainTitle">⚽ Турнир</h1>
-  <div id="mainDate" style="text-align:center; color:#aaa; font-size:14px; margin:0 0 6px;"></div>
-  <div id="mainMeta" style="text-align:center; color:#7CFC00; font-size:12px; margin:0 0 14px;"></div>
+  <!-- ЭКРАН ТУРНИРА -->
+  <div id="tournamentScreen" class="hidden">
+    <h1 id="mainTitle">⚽ Турнир</h1>
+    <div id="mainDate" style="text-align:center; color:#aaa; font-size:14px; margin:0 0 6px;"></div>
+    <div id="mainMeta" style="text-align:center; color:#7CFC00; font-size:12px; margin:0 0 14px;"></div>
 
-  <div class="match-zone">
-    <div class="scoreboard">
-      <div class="score-team" onclick="openTeamPick(1)">
-        <span class="lbl">Команда 1</span>
-        <span id="scoreTeam1Name">—</span>
+    <div class="match-zone">
+      <div class="scoreboard">
+        <div class="score-team" onclick="openTeamPick(1)">
+          <span class="lbl">Команда 1</span>
+          <span id="scoreTeam1Name">—</span>
+        </div>
+        <div class="score-digits">
+          <input type="number" id="g1" min="0" max="99" value="0" inputmode="numeric">
+          <span class="score-sep">:</span>
+          <input type="number" id="g2" min="0" max="99" value="0" inputmode="numeric">
+        </div>
+        <div class="score-team" onclick="openTeamPick(2)">
+          <span class="lbl">Команда 2</span>
+          <span id="scoreTeam2Name">—</span>
+        </div>
       </div>
-      <div class="score-digits">
-        <input type="number" id="g1" min="0" max="99" value="0" inputmode="numeric">
-        <span class="score-sep">:</span>
-        <input type="number" id="g2" min="0" max="99" value="0" inputmode="numeric">
-      </div>
-      <div class="score-team" onclick="openTeamPick(2)">
-        <span class="lbl">Команда 2</span>
-        <span id="scoreTeam2Name">—</span>
-      </div>
-    </div>
 
-    <div class="pitch-wrap">
-      <div class="pitch">
-        <div class="pitch-line pitch-center-line"></div>
-        <div class="pitch-line pitch-center-circle"></div>
-        <div class="pitch-line pitch-center-dot"></div>
-        <div class="pitch-line pitch-penalty left"></div>
-        <div class="pitch-line pitch-penalty right"></div>
-        <div class="pitch-line pitch-goal left"></div>
-        <div class="pitch-line pitch-goal right"></div>
-        <div class="pitch-line pitch-arc left"></div>
-        <div class="pitch-line pitch-arc right"></div>
-        <canvas id="playersCanvas" style="position:absolute; inset:0; width:100%; height:100%; pointer-events:none;"></canvas>
+      <div class="pitch-wrap">
+        <div class="pitch">
+          <div class="pitch-line pitch-center-line"></div>
+          <div class="pitch-line pitch-center-circle"></div>
+          <div class="pitch-line pitch-center-dot"></div>
+          <div class="pitch-line pitch-penalty left"></div>
+          <div class="pitch-line pitch-penalty right"></div>
+          <div class="pitch-line pitch-goal left"></div>
+          <div class="pitch-line pitch-goal right"></div>
+          <div class="pitch-line pitch-arc left"></div>
+          <div class="pitch-line pitch-arc right"></div>
+          <canvas id="playersCanvas" style="position:absolute; inset:0; width:100%; height:100%; pointer-events:none;"></canvas>
+        </div>
+        <div class="timer-overlay" id="timerDisplay">00:00</div>
+        <div class="half-label" id="halfLabel">1 тайм</div>
       </div>
-      <div class="timer-overlay" id="timerDisplay">00:00</div>
-      <div class="half-label" id="halfLabel">1 тайм</div>
+
+      <div class="timer-controls">
+        <button class="timer-btn" id="btnStartStop" onclick="toggleStartStop()">▶ Старт</button>
+        <button class="timer-btn" id="btnPause" onclick="togglePause()">⏸ Пауза</button>
+      </div>
+
+      <button class="fix-btn" onclick="addMatch()">➕ Зафиксировать матч</button>
     </div>
 
-    <div class="timer-controls">
-      <button class="timer-btn" id="btnStartStop" onclick="toggleStartStop()">▶ Старт</button>
-      <button class="timer-btn" id="btnPause" onclick="togglePause()">⏸ Пауза</button>
+    <div class="card">
+      <table>
+        <thead>
+          <tr>
+            <th style="text-align:left">Команда</th>
+            <th>И</th><th>В</th><th>Н</th><th>П</th>
+            <th>Мячи</th><th>РМ</th><th>О</th>
+          </tr>
+        </thead>
+        <tbody id="standings"></tbody>
+      </table>
+      <div class="small">Таблица за текущий день</div>
     </div>
 
-    <button class="fix-btn" onclick="addMatch()">➕ Зафиксировать матч</button>
+    <div class="card history-card">
+      <div style="font-size:13px; color:#7CFC00; font-weight:bold; margin-bottom:8px;">История матчей дня</div>
+      <div id="history"></div>
+    </div>
+
+    <div class="card">
+      <button onclick="exportImage()" style="background:#00897b;">📸 Таблица дня</button>
+      <button onclick="openSettings()" style="background:#1565c0;">⚙️ Заголовок и дата</button>
+      <button onclick="openEditTeams()" style="background:#1565c0;">✏️ Редактировать команды и цвета</button>
+      <button onclick="backFromDay()" style="background:#444;" id="backFromDayBtn">← К дням</button>
+    </div>
   </div>
 
-  <div class="card">
-    <table>
-      <thead>
-        <tr>
-          <th style="text-align:left">Команда</th>
-          <th>И</th><th>В</th><th>Н</th><th>П</th>
-          <th>Мячи</th><th>РМ</th><th>О</th>
-        </tr>
-      </thead>
-      <tbody id="standings"></tbody>
-    </table>
-    <div class="small">Таблица за текущий день</div>
+  <!-- АРХИВ -->
+  <div id="archiveScreen" class="seasons-screen hidden">
+    <div class="seasons-header">
+      <div class="seasons-title">🗄 Архив</div>
+      <button class="btn-cancel" onclick="backToSeasons()" style="width:auto;padding:8px 14px;margin:0;">← Назад</button>
+    </div>
+    <div class="tabs">
+      <button class="tab-btn selected" id="tabSeasons" onclick="switchArchiveTab('seasons')">📚 Сезоны</button>
+      <button class="tab-btn" id="tabQuick" onclick="switchArchiveTab('quick')">⚡ Быстрые игры</button>
+    </div>
+    <div id="archiveList"></div>
   </div>
-
-  <div class="card history-card">
-    <div style="font-size:13px; color:#7CFC00; font-weight:bold; margin-bottom:8px;">История матчей дня</div>
-    <div id="history"></div>
-  </div>
-
-  <div class="card">
-    <button onclick="exportImage()" style="background:#00897b;">📸 Таблица дня</button>
-    <button onclick="openSettings()" style="background:#1565c0;">⚙️ Заголовок и дата</button>
-    <button onclick="openEditTeams()" style="background:#1565c0;">✏️ Редактировать команды и цвета</button>
-    <button onclick="backFromDay()" style="background:#444;" id="backFromDayBtn">← К дням</button>
-  </div>
-</div>
-
-<!-- АРХИВ -->
-<div id="archiveScreen" class="seasons-screen hidden">
-  <div class="seasons-header">
-    <div class="seasons-title">🗄 Архив</div>
-    <button class="btn-cancel" onclick="backToSeasons()" style="width:auto;padding:8px 14px;margin:0;">← Назад</button>
-  </div>
-  <div class="tabs">
-    <button class="tab-btn selected" id="tabSeasons" onclick="switchArchiveTab('seasons')">📚 Сезоны</button>
-    <button class="tab-btn" id="tabQuick" onclick="switchArchiveTab('quick')">⚡ Быстрые игры</button>
-  </div>
-  <div id="archiveList"></div>
 </div>
 
 <!-- МОДАЛКИ -->
@@ -570,10 +537,108 @@
   </div>
 </div>
 
-<script>
-/* ================= ХРАНИЛИЩЕ + МИГРАЦИЯ ================= */
-const APP_KEY = 'football_app_v3';
-const LEGACY_KEY = 'football_app_v2';
+<!-- FIREBASE -->
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-app.js";
+import { getAuth, signInAnonymously, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-auth.js";
+import { getDatabase, ref, onValue, set } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-database.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyAIRKEP1mKT69L4fc69GuHfeqRY4-xujqM",
+  authDomain: "fotball-stats-a8fd8.firebaseapp.com",
+  databaseURL: "https://fotball-stats-a8fd8-default-rtdb.firebaseio.com",
+  projectId: "fotball-stats-a8fd8",
+  storageBucket: "fotball-stats-a8fd8.firebasestorage.app",
+  messagingSenderId: "818855534521",
+  appId: "1:818855534521:web:2c956c4776d40d2695a068"
+};
+
+const fbApp = initializeApp(firebaseConfig);
+const auth = getAuth(fbApp);
+const db = getDatabase(fbApp);
+
+let currentTeamCode = null;
+let teamRef = null;
+let isSyncing = false;
+let pendingSave = false;
+
+// Элементы
+const authScreen = document.getElementById('authScreen');
+const appContainer = document.getElementById('appContainer');
+const authError = document.getElementById('authError');
+const joinCodeInput = document.getElementById('joinCodeInput');
+const codeBadge = document.getElementById('codeBadge');
+const syncBadge = document.getElementById('syncBadge');
+
+window.joinTeam = () => {
+  const code = joinCodeInput.value.trim().toUpperCase();
+  if (code.length !== 6) { authError.textContent = "Код должен содержать 6 символов"; return; }
+  authError.textContent = "Подключение...";
+  currentTeamCode = code;
+  initSync();
+};
+
+window.createTeam = () => {
+  const code = Math.random().toString(36).substring(2, 8).toUpperCase();
+  currentTeamCode = code;
+  app = { seasons: [], quickArchive: [], currentSeasonId: null };
+  initSync();
+};
+
+window.copyCode = () => {
+  navigator.clipboard.writeText(currentTeamCode);
+  alert("Код команды скопирован: " + currentTeamCode);
+};
+
+function initSync() {
+  authError.textContent = "";
+  authScreen.classList.add('hidden');
+  appContainer.classList.remove('hidden');
+  codeBadge.textContent = "Код: " + currentTeamCode + " (нажмите, чтобы скопировать)";
+  
+  teamRef = ref(db, 'teams/' + currentTeamCode);
+  
+  onValue(teamRef, (snapshot) => {
+    if (isSyncing) return; // Игнорируем, если мы сами только что сохранили
+    const data = snapshot.val();
+    if (data) {
+      app = data;
+      if (!app.quickArchive) app.quickArchive = [];
+    } else {
+      if (!app.seasons) app = { seasons: [], quickArchive: [], currentSeasonId: null };
+      saveToCloud();
+    }
+    initAppUI();
+  });
+  
+  showSyncBadge("Синхронизировано");
+}
+
+function saveToCloud() {
+  if (!teamRef) return;
+  isSyncing = true;
+  showSyncBadge("Сохранение...");
+  set(teamRef, app).then(() => {
+    showSyncBadge("Сохранено");
+    setTimeout(() => { isSyncing = false; }, 1000);
+  }).catch(err => {
+    showSyncBadge("Ошибка сохранения");
+    isSyncing = false;
+  });
+}
+
+function showSyncBadge(text) {
+  syncBadge.textContent = text;
+  syncBadge.style.display = 'block';
+  if (text === "Сохранено" || text === "Синхронизировано") {
+    setTimeout(() => { syncBadge.style.display = 'none'; }, 2000);
+  }
+}
+
+// Переопределяем функцию persistApp для работы с облаком
+window.persistApp = () => { saveToCloud(); };
+
+// --- ДАЛЬШЕ ИДЕТ ВАШ СТАРЫЙ КОД ---
 
 const DEFAULT_NAMES = {
   2: ['Лимоны', 'Апельсины'],
@@ -587,44 +652,20 @@ const COLOR_PALETTE = [
   { name: 'Зелёный', hex: '#2ECC71' }, { name: 'Голубой', hex: '#5DADE2' },
   { name: 'Белый', hex: '#ECF0F1' }, { name: 'Чёрный', hex: '#2C3E50' }
 ];
-const NAME_TO_COLOR = {
-  'лимоны': '#FFD93D', 'апельсины': '#FF8C42',
-  'баклажаны': '#9B59B6', 'фрукты': '#FF6FB5'
-};
-
+const NAME_TO_COLOR = { 'лимоны': '#FFD93D', 'апельсины': '#FF8C42', 'баклажаны': '#9B59B6', 'фрукты': '#FF6FB5' };
 const QUICK_SEASON_ID = '_quick_games_';
 
-let app = JSON.parse(localStorage.getItem(APP_KEY) || 'null');
-if (!app) {
-  const old = JSON.parse(localStorage.getItem(LEGACY_KEY) || 'null');
-  if (old && old.seasons) {
-    app = { seasons: old.seasons.map(migrateSeasonIfNeeded), currentSeasonId: null };
-  } else {
-    app = { seasons: [], currentSeasonId: null };
-  }
-}
-app.seasons = (app.seasons || []).map(migrateSeasonIfNeeded);
-if (!app.quickArchive) app.quickArchive = [];
-
-function persistApp() { localStorage.setItem(APP_KEY, JSON.stringify(app)); }
-
-function migrateSeasonIfNeeded(s) {
-  if (!s) return s;
-  if (Array.isArray(s.days)) return s;
-  const matches = s.matches || [];
-  const date = s.dateStart || new Date().toISOString().slice(0,10);
-  s.days = matches.length ? [{ id: 'd_' + Date.now() + '_mig', date, matches }] : [];
-  delete s.matches;
-  return s;
-}
-
+let app = { seasons: [], quickArchive: [], currentSeasonId: null };
 let currentSeason = null;
 let currentDay = null;
 let isQuickMode = false;
+let uiInitialized = false;
 
-/* ================= ТАЙМЕР ================= */
-let timerRemaining = 0, timerRunning = false, timerPaused = false, timerHalf = 1, timerInterval = null;
 function formatTime(s) { s = Math.max(0,s); const m = Math.floor(s/60); const sec = s%60; return String(m).padStart(2,'0')+':'+String(sec).padStart(2,'0'); }
+
+// ... (здесь ваш код из предыдущего файла, начиная с let timerRemaining = 0 ... до конца) ...
+
+let timerRemaining = 0, timerRunning = false, timerPaused = false, timerHalf = 1, timerInterval = null;
 function updateTimerDisplay() { const el = document.getElementById('timerDisplay'); if (el) el.textContent = formatTime(timerRemaining); }
 function getDurationSettings() { return (currentSeason && currentSeason.settings && currentSeason.settings.duration) || { timeMode: 'time', minutes: 15, halves: 2 }; }
 function resetTimerToSettings() {
@@ -671,7 +712,7 @@ function onTimerEnd() {
   }
   setPlayersFrozen(true); resetBall();
 }
-function toggleStartStop() {
+window.toggleStartStop = () => {
   const d = getDurationSettings();
   if (timerRunning) {
     timerRunning = false; timerPaused = false; stopTimerLoop();
@@ -687,20 +728,19 @@ function toggleStartStop() {
   }
   timerRunning = true; timerPaused = false; updateTimerButtons(); startTimerLoop(); setPlayersFrozen(false);
 }
-function togglePause() {
+window.togglePause = () => {
   if (!timerRunning) return;
   timerPaused = !timerPaused; updateTimerButtons(); setPlayersFrozen(timerPaused);
 }
 
-/* ================= ЭКРАН СЕЗОНОВ ================= */
-function showSeasonsScreen() {
+window.showSeasonsScreen = () => {
   stopPlayerAnimation(); stopTimerLoop();
   currentSeason = null; currentDay = null; isQuickMode = false;
   document.getElementById('seasonsScreen').classList.remove('hidden');
   ['setupScreen','tournamentScreen','archiveScreen','daysScreen','quickGamesScreen'].forEach(id => document.getElementById(id).classList.add('hidden'));
   renderSeasonsList();
 }
-function backToSeasons() {
+window.backToSeasons = () => {
   currentSeason = null; currentDay = null; isQuickMode = false;
   app.currentSeasonId = null; persistApp(); showSeasonsScreen();
 }
@@ -734,7 +774,7 @@ function formatDateRu(iso) {
   const [y,m,d] = iso.split('-'); return `${d}.${m}.${y}`;
 }
 
-function openSeasonCard(id) {
+window.openSeasonCard = (id) => {
   const s = app.seasons.find(x => x.id === id);
   if (!s) return;
   if (s.status === 'archived') { alert('Сезон в архиве. Только просмотр.'); return; }
@@ -746,35 +786,29 @@ function openSeasonCard(id) {
   else { showDaysScreen(); }
 }
 
-/* ================= БЫСТРЫЙ ДЕНЬ ================= */
 let quickDayType = 'training';
-function openQuickDayType() {
+window.openQuickDayType = () => {
   quickDayType = 'training';
   document.getElementById('qdtTraining').classList.add('selected');
   document.getElementById('qdtTournament').classList.remove('selected');
   document.getElementById('quickDayTypeBg').classList.add('show');
 }
-function closeQuickDayType() { document.getElementById('quickDayTypeBg').classList.remove('show'); }
-function selectQuickDayType(t) {
+window.closeQuickDayType = () => { document.getElementById('quickDayTypeBg').classList.remove('show'); }
+window.selectQuickDayType = (t) => {
   quickDayType = t;
   document.getElementById('qdtTraining').classList.toggle('selected', t === 'training');
   document.getElementById('qdtTournament').classList.toggle('selected', t === 'tournament');
 }
-function confirmQuickDayType() {
+window.confirmQuickDayType = () => {
   closeQuickDayType();
   let qs = app.seasons.find(x => x.id === QUICK_SEASON_ID);
   if (!qs) {
     qs = {
-      id: QUICK_SEASON_ID,
-      name: 'Быстрые игры',
-      type: quickDayType,
-      dateStart: new Date().toISOString().slice(0,10),
-      dateEnd: null,
-      status: 'active',
+      id: QUICK_SEASON_ID, name: 'Быстрые игры', type: quickDayType,
+      dateStart: new Date().toISOString().slice(0,10), dateEnd: null, status: 'active',
       teams: [], colors: [], days: [],
       settings: { title: 'Быстрые игры', date: new Date().toISOString().slice(0,10), duration: { mode: quickDayType, timeMode: 'time', minutes: 15, halves: 2 } },
-      configured: false,
-      hidden: true
+      configured: false, hidden: true
     };
     app.seasons.push(qs);
     persistApp();
@@ -802,8 +836,7 @@ function showSetupScreenForQuick() {
   document.getElementById('durValue').value = 15;
 }
 
-/* ================= ЭКРАН БЫСТРЫЕ ИГРЫ ================= */
-function openQuickGamesScreen() {
+window.openQuickGamesScreen = () => {
   const qs = app.seasons.find(x => x.id === QUICK_SEASON_ID);
   document.getElementById('seasonsScreen').classList.add('hidden');
   document.getElementById('archiveScreen').classList.add('hidden');
@@ -844,33 +877,28 @@ function computeQuickDayWinner(day, qs) {
     scores[m.t2] = (scores[m.t2] || 0) + (m.g2 > m.g1 ? 3 : m.g1 === m.g2 ? 1 : 0);
   });
   let maxPts = 0, winner = null;
-  Object.entries(scores).forEach(([idx, pts]) => {
-    if (pts > maxPts) { maxPts = pts; winner = idx; }
-  });
+  Object.entries(scores).forEach(([idx, pts]) => { if (pts > maxPts) { maxPts = pts; winner = idx; } });
   if (winner === null) return '—';
   return `🥇 ${qs.teams[+winner]} (${maxPts})`;
 }
-function openQuickDay(id) {
+window.openQuickDay = (id) => {
   const qs = app.seasons.find(x => x.id === QUICK_SEASON_ID);
   if (!qs) return;
   const d = qs.days.find(x => x.id === id);
   if (!d) return;
-  currentSeason = qs;
-  currentDay = d;
-  isQuickMode = true;
-  app.currentSeasonId = QUICK_SEASON_ID;
-  persistApp();
+  currentSeason = qs; currentDay = d; isQuickMode = true;
+  app.currentSeasonId = QUICK_SEASON_ID; persistApp();
   showTournamentScreen();
 }
 
 let quickArchiveDayId = null;
-function openQuickArchiveMenu(id) {
+window.openQuickArchiveMenu = (id) => {
   quickArchiveDayId = id;
   document.getElementById('quickArchiveTitle').textContent = '⚡ День';
   document.getElementById('quickArchiveBg').classList.add('show');
 }
-function closeQuickArchive() { document.getElementById('quickArchiveBg').classList.remove('show'); quickArchiveDayId = null; }
-function archiveQuickDay() {
+window.closeQuickArchive = () => { document.getElementById('quickArchiveBg').classList.remove('show'); quickArchiveDayId = null; }
+window.archiveQuickDay = () => {
   if (!quickArchiveDayId) { closeQuickArchive(); return; }
   const qs = app.seasons.find(x => x.id === QUICK_SEASON_ID);
   if (!qs) { closeQuickArchive(); return; }
@@ -879,33 +907,23 @@ function archiveQuickDay() {
   if (!confirm('Завершить день и отправить в архив быстрых игр?')) return;
   const day = qs.days[dayIdx];
   app.quickArchive.push({
-    id: 'qa_' + Date.now(),
-    date: day.date,
-    teams: qs.teams.slice(),
-    colors: qs.colors.slice(),
-    matches: JSON.parse(JSON.stringify(day.matches)),
-    type: qs.type
+    id: 'qa_' + Date.now(), date: day.date,
+    teams: qs.teams.slice(), colors: qs.colors.slice(),
+    matches: JSON.parse(JSON.stringify(day.matches)), type: qs.type
   });
-  qs.days.splice(dayIdx, 1);
-  persistApp();
-  closeQuickArchive();
-  renderQuickGamesList();
-  openQuickGamesScreen();
+  qs.days.splice(dayIdx, 1); persistApp();
+  closeQuickArchive(); renderQuickGamesList(); openQuickGamesScreen();
 }
-function deleteQuickDay() {
+window.deleteQuickDay = () => {
   if (!quickArchiveDayId) { closeQuickArchive(); return; }
   const qs = app.seasons.find(x => x.id === QUICK_SEASON_ID);
   if (!qs) { closeQuickArchive(); return; }
   if (!confirm('Удалить этот день безвозвратно?')) return;
   qs.days = qs.days.filter(x => x.id !== quickArchiveDayId);
-  persistApp();
-  closeQuickArchive();
-  renderQuickGamesList();
-  openQuickGamesScreen();
+  persistApp(); closeQuickArchive(); renderQuickGamesList(); openQuickGamesScreen();
 }
 
-/* ================= ЭКРАН ДНИ СЕЗОНА ================= */
-function showDaysScreen() {
+window.showDaysScreen = () => {
   document.getElementById('seasonsScreen').classList.add('hidden');
   document.getElementById('setupScreen').classList.add('hidden');
   document.getElementById('tournamentScreen').classList.add('hidden');
@@ -922,14 +940,9 @@ function showDaysScreen() {
 
   document.getElementById('addDayBtn').style.display = currentSeason.status === 'finished' ? 'none' : 'flex';
   document.getElementById('finishSeasonBtn').style.display = currentSeason.status === 'finished' ? 'none' : 'block';
-
   renderDaysList();
 }
-function backToDays() {
-  currentDay = null;
-  persistApp();
-  showDaysScreen();
-}
+window.backToDays = () => { currentDay = null; persistApp(); showDaysScreen(); }
 function renderDaysList() {
   const list = document.getElementById('daysList');
   if (!currentSeason.days || !currentSeason.days.length) {
@@ -965,37 +978,36 @@ function computeDayStandings(day) {
 }
 
 let menuDayId = null;
-function openDayMenu(id) { menuDayId = id; document.getElementById('dayMenuBg').classList.add('show'); }
-function closeDayMenu() { document.getElementById('dayMenuBg').classList.remove('show'); menuDayId = null; }
-function openDayFromMenu() { const id = menuDayId; closeDayMenu(); if (id) openDay(id); }
-function deleteDayFromMenu() {
+window.openDayMenu = (id) => { menuDayId = id; document.getElementById('dayMenuBg').classList.add('show'); }
+window.closeDayMenu = () => { document.getElementById('dayMenuBg').classList.remove('show'); menuDayId = null; }
+window.openDayFromMenu = () => { const id = menuDayId; closeDayMenu(); if (id) openDay(id); }
+window.deleteDayFromMenu = () => {
   if (currentSeason.status === 'finished') { alert('Сезон завершён'); closeDayMenu(); return; }
   if (!confirm('Удалить этот день и все его матчи?')) return;
   currentSeason.days = currentSeason.days.filter(d => d.id !== menuDayId);
   persistApp(); closeDayMenu(); renderDaysList();
 }
 
-function openNewDayModal() {
+window.openNewDayModal = () => {
   if (currentSeason.status === 'finished') return;
   document.getElementById('ndDate').value = new Date().toISOString().slice(0,10);
   document.getElementById('newDayBg').classList.add('show');
 }
-function closeNewDayModal() { document.getElementById('newDayBg').classList.remove('show'); }
-function createDay() {
+window.closeNewDayModal = () => { document.getElementById('newDayBg').classList.remove('show'); }
+window.createDay = () => {
   const date = document.getElementById('ndDate').value || new Date().toISOString().slice(0,10);
   currentSeason.days = currentSeason.days || [];
   currentSeason.days.push({ id: 'd_' + Date.now(), date, matches: [] });
   persistApp(); closeNewDayModal(); renderDaysList();
 }
 
-function openDay(id) {
+window.openDay = (id) => {
   const d = currentSeason.days.find(x => x.id === id);
   if (!d) return;
   currentDay = d;
   showTournamentScreen();
 }
 
-/* ================= ЭКРАН ДНЯ (турнир) ================= */
 let currentT1 = 0, currentT2 = 1;
 function showTournamentScreen() {
   document.getElementById('seasonsScreen').classList.add('hidden');
@@ -1004,9 +1016,7 @@ function showTournamentScreen() {
   document.getElementById('daysScreen').classList.add('hidden');
   document.getElementById('quickGamesScreen').classList.add('hidden');
   document.getElementById('tournamentScreen').classList.remove('hidden');
-  applyHeader();
-  updateScoreboardTeams();
-  render();
+  applyHeader(); updateScoreboardTeams(); render();
   resetTimerToSettings();
   setTimeout(() => { startPlayerAnimation(); setPlayersFrozen(true); }, 50);
 }
@@ -1019,13 +1029,10 @@ function applyHeader() {
   document.getElementById('mainMeta').textContent = (isQuickMode ? '⚡ ' : '') + timeStr + statusStr;
   document.getElementById('backFromDayBtn').textContent = isQuickMode ? '← К быстрым' : '← К дням';
 }
-function backFromDay() {
+window.backFromDay = () => {
   currentDay = null;
-  if (isQuickMode) {
-    openQuickGamesScreen();
-  } else {
-    showDaysScreen();
-  }
+  if (isQuickMode) openQuickGamesScreen();
+  else showDaysScreen();
 }
 
 function updateScoreboardTeams() {
@@ -1037,7 +1044,7 @@ function updateScoreboardTeams() {
   startPlayerAnimation();
 }
 let pickTarget = 0;
-function openTeamPick(which) {
+window.openTeamPick = (which) => {
   if (currentSeason.status === 'finished') { alert('Сезон завершён'); return; }
   pickTarget = which;
   document.getElementById('teamPickTitle').textContent = which === 1 ? 'Команда 1 (левая)' : 'Команда 2 (правая)';
@@ -1058,10 +1065,9 @@ function pickTeam(idx) {
   else { currentT2 = idx; if (currentT1 === idx) currentT1 = (idx + 1) % currentSeason.teams.length; }
   updateScoreboardTeams(); closeTeamPick();
 }
-function closeTeamPick() { document.getElementById('teamPickBg').classList.remove('show'); }
+window.closeTeamPick = () => { document.getElementById('teamPickBg').classList.remove('show'); }
 
-/* ================= МАТЧИ ДНЯ ================= */
-function addMatch() {
+window.addMatch = () => {
   if (currentSeason.status === 'finished') { alert('Сезон завершён'); return; }
   const t1 = currentT1, t2 = currentT2;
   const g1 = Math.max(0, Math.min(99, +document.getElementById('g1').value || 0));
@@ -1141,15 +1147,14 @@ function renderHistory() {
     </div>`;
   }).join('');
 }
-function delMatch(i) {
+window.delMatch = (i) => {
   if (currentSeason.status === 'finished') return;
   if (!confirm('Удалить этот матч?')) return;
   currentDay.matches.splice(i,1); persistApp(); render();
 }
 
-/* ================= СОБЫТИЯ ================= */
 let evMatchIdx = null, evType = 'goal', evEditIdx = null;
-function openEventModal(matchIdx, type) {
+window.openEventModal = (matchIdx, type) => {
   if (currentSeason.status === 'finished') return;
   evMatchIdx = +matchIdx; evType = type; evEditIdx = null;
   const m = currentDay.matches[evMatchIdx]; if (!m) return;
@@ -1161,8 +1166,8 @@ function openEventModal(matchIdx, type) {
   document.getElementById('evTime').value = '';
   document.getElementById('eventBg').classList.add('show');
 }
-function closeEventModal() { document.getElementById('eventBg').classList.remove('show'); evMatchIdx = null; evEditIdx = null; }
-function saveEvent() {
+window.closeEventModal = () => { document.getElementById('eventBg').classList.remove('show'); evMatchIdx = null; evEditIdx = null; }
+window.saveEvent = () => {
   if (evMatchIdx === null) return;
   const m = currentDay.matches[evMatchIdx]; if (!m) { closeEventModal(); return; }
   const name = document.getElementById('evName').value.trim();
@@ -1177,9 +1182,9 @@ function saveEvent() {
   persistApp(); renderHistory(); closeEventModal();
 }
 let actionMatchIdx = null, actionEventIdx = null;
-function event(matchIdx, eventIdx) { actionMatchIdx = +matchIdx; actionEventIdx = +eventIdx; document.getElementById('eventActionBg').classList.add('show'); }
-function closeEventAction() { document.getElementById('eventActionBg').classList.remove('show'); actionMatchIdx = null; actionEventIdx = null; }
-function editEventAction() {
+window.event = (matchIdx, eventIdx) => { actionMatchIdx = +matchIdx; actionEventIdx = +eventIdx; document.getElementById('eventActionBg').classList.add('show'); }
+window.closeEventAction = () => { document.getElementById('eventActionBg').classList.remove('show'); actionMatchIdx = null; actionEventIdx = null; }
+window.editEventAction = () => {
   const m = currentDay.matches[actionMatchIdx];
   if (!m || !m.events[actionEventIdx]) { closeEventAction(); return; }
   const ev = m.events[actionEventIdx]; closeEventAction();
@@ -1193,20 +1198,19 @@ function editEventAction() {
   document.getElementById('evTime').value = ev.time || '';
   document.getElementById('eventBg').classList.add('show');
 }
-function deleteEventAction() {
+window.deleteEventAction = () => {
   const m = currentDay.matches[actionMatchIdx];
   if (!m || !m.events[actionEventIdx]) { closeEventAction(); return; }
   m.events.splice(actionEventIdx, 1); persistApp(); renderHistory(); closeEventAction();
 }
 
-/* ================= НАСТРОЙКИ ================= */
-function openSettings() {
+window.openSettings = () => {
   document.getElementById('editTitle').value = currentSeason.settings.title;
   document.getElementById('editDate').value = currentDay.date;
   document.getElementById('settingsBg').classList.add('show');
 }
-function closeSettings() { document.getElementById('settingsBg').classList.remove('show'); }
-function saveSettings() {
+window.closeSettings = () => { document.getElementById('settingsBg').classList.remove('show'); }
+window.saveSettings = () => {
   const t = document.getElementById('editTitle').value.trim();
   const d = document.getElementById('editDate').value;
   if (!t) { alert('Заголовок не может быть пустым'); return; }
@@ -1214,7 +1218,7 @@ function saveSettings() {
   if (d) currentDay.date = d;
   persistApp(); applyHeader(); closeSettings();
 }
-function openEditTeams() {
+window.openEditTeams = () => {
   if (currentSeason.status === 'finished') { alert('Сезон завершён'); return; }
   const container = document.getElementById('editNameInputs'); container.innerHTML = '';
   currentSeason.teams.forEach((name,i) => {
@@ -1227,8 +1231,8 @@ function openEditTeams() {
   });
   document.getElementById('teamsBg').classList.add('show');
 }
-function closeEditTeams() { document.getElementById('teamsBg').classList.remove('show'); }
-function openColorForTeam(idx) {
+window.closeEditTeams = () => { document.getElementById('teamsBg').classList.remove('show'); }
+window.openColorForTeam = (idx) => {
   const backupDone = colorResolve, backupQueue = colorQueue.slice();
   colorQueue = [{ idx, name: currentSeason.teams[idx], color: currentSeason.colors[idx] }];
   colorResolve = () => {
@@ -1240,7 +1244,7 @@ function openColorForTeam(idx) {
   };
   showNextColorPick();
 }
-function saveTeams() {
+window.saveTeams = () => {
   const names = [];
   for (let i = 0; i < currentSeason.teams.length; i++) {
     const v = document.getElementById('editName' + i).value.trim();
@@ -1251,9 +1255,8 @@ function saveTeams() {
   currentSeason.teams = names; persistApp(); closeEditTeams(); updateScoreboardTeams(); render();
 }
 
-/* ================= НОВЫЙ СЕЗОН ================= */
 let newSeasonType = 'training';
-function openNewSeasonModal() {
+window.openNewSeasonModal = () => {
   document.getElementById('nsName').value = '';
   document.getElementById('nsDate').value = new Date().toISOString().slice(0,10);
   newSeasonType = 'training';
@@ -1261,21 +1264,19 @@ function openNewSeasonModal() {
   document.getElementById('nsTypeTournament').classList.remove('selected');
   document.getElementById('newSeasonBg').classList.add('show');
 }
-function closeNewSeasonModal() { document.getElementById('newSeasonBg').classList.remove('show'); }
-function selectNewSeasonType(t) {
+window.closeNewSeasonModal = () => { document.getElementById('newSeasonBg').classList.remove('show'); }
+window.selectNewSeasonType = (t) => {
   newSeasonType = t;
   document.getElementById('nsTypeTraining').classList.toggle('selected', t === 'training');
   document.getElementById('nsTypeTournament').classList.toggle('selected', t === 'tournament');
 }
-function createSeason() {
+window.createSeason = () => {
   const name = document.getElementById('nsName').value.trim();
   if (!name) { alert('Введите название сезона'); return; }
   const date = document.getElementById('nsDate').value || new Date().toISOString().slice(0,10);
   const id = 's_' + Date.now();
   app.seasons.push({
-    id, name, type: newSeasonType,
-    dateStart: date, dateEnd: null,
-    status: 'active',
+    id, name, type: newSeasonType, dateStart: date, dateEnd: null, status: 'active',
     teams: [], colors: [], days: [],
     settings: { title: name, date: date, duration: { mode: newSeasonType, timeMode: 'time', minutes: 15, halves: 2 } },
     configured: false
@@ -1283,9 +1284,8 @@ function createSeason() {
   persistApp(); closeNewSeasonModal(); openSeasonCard(id);
 }
 
-/* ================= МЕНЮ СЕЗОНА ================= */
 let menuSeasonId = null;
-function openSeasonMenu(id) {
+window.openSeasonMenu = (id) => {
   menuSeasonId = id;
   const s = app.seasons.find(x => x.id === id); if (!s) return;
   document.getElementById('seasonMenuTitle').textContent = s.name;
@@ -1293,53 +1293,50 @@ function openSeasonMenu(id) {
   document.getElementById('menuArchiveBtn').style.display = s.status === 'archived' ? 'none' : 'block';
   document.getElementById('seasonMenuBg').classList.add('show');
 }
-function closeSeasonMenu() { document.getElementById('seasonMenuBg').classList.remove('show'); menuSeasonId = null; }
+window.closeSeasonMenu = () => { document.getElementById('seasonMenuBg').classList.remove('show'); menuSeasonId = null; }
 function finishSeasonLogic(s) {
   if (!confirm('Завершить сезон? Матчи менять будет нельзя.')) return false;
   s.status = 'finished';
   if (!s.dateEnd) s.dateEnd = new Date().toISOString().slice(0,10);
-  persistApp();
-  return true;
+  persistApp(); return true;
 }
-function menuFinishSeason() {
+window.menuFinishSeason = () => {
   const s = app.seasons.find(x => x.id === menuSeasonId); if (!s) { closeSeasonMenu(); return; }
   if (!finishSeasonLogic(s)) { closeSeasonMenu(); return; }
-  closeSeasonMenu();
-  renderSeasonsList();
+  closeSeasonMenu(); renderSeasonsList();
   if (confirm('Показать статистику сезона?')) { currentSeason = s; exportStats(); }
 }
-function finishSeasonFromDays() {
+window.finishSeasonFromDays = () => {
   if (!finishSeasonLogic(currentSeason)) return;
   showDaysScreen();
   if (confirm('Показать статистику сезона?')) exportStats();
 }
-function menuStats() {
+window.menuStats = () => {
   const s = app.seasons.find(x => x.id === menuSeasonId); if (!s) { closeSeasonMenu(); return; }
   currentSeason = s; closeSeasonMenu(); exportStats();
 }
-function menuArchive() {
+window.menuArchive = () => {
   const s = app.seasons.find(x => x.id === menuSeasonId); if (!s) { closeSeasonMenu(); return; }
   if (!confirm('В архив? Изменить сезон будет нельзя.')) return;
   s.status = 'archived';
   if (!s.dateEnd) s.dateEnd = new Date().toISOString().slice(0,10);
   persistApp(); closeSeasonMenu(); renderSeasonsList();
 }
-function menuDelete() {
+window.menuDelete = () => {
   const s = app.seasons.find(x => x.id === menuSeasonId); if (!s) { closeSeasonMenu(); return; }
   if (!confirm('Удалить сезон «' + s.name + '» безвозвратно?')) return;
   app.seasons = app.seasons.filter(x => x.id !== menuSeasonId);
   persistApp(); closeSeasonMenu(); renderSeasonsList();
 }
 
-/* ================= АРХИВ ================= */
 let archiveTab = 'seasons';
-function openArchive() {
+window.openArchive = () => {
   document.getElementById('seasonsScreen').classList.add('hidden');
   document.getElementById('quickGamesScreen').classList.add('hidden');
   document.getElementById('archiveScreen').classList.remove('hidden');
   switchArchiveTab(archiveTab);
 }
-function switchArchiveTab(tab) {
+window.switchArchiveTab = (tab) => {
   archiveTab = tab;
   document.getElementById('tabSeasons').classList.toggle('selected', tab === 'seasons');
   document.getElementById('tabQuick').classList.toggle('selected', tab === 'quick');
@@ -1364,8 +1361,7 @@ function renderArchive() {
     }).join('');
   } else {
     if (!app.quickArchive || !app.quickArchive.length) {
-      list.innerHTML = '<div class="empty-state">Архив быстрых игр пуст.</div>';
-      return;
+      list.innerHTML = '<div class="empty-state">Архив быстрых игр пуст.</div>'; return;
     }
     const sorted = app.quickArchive.slice().sort((a,b) => (b.date || '').localeCompare(a.date || ''));
     list.innerHTML = sorted.map(q => {
@@ -1385,30 +1381,25 @@ function renderArchive() {
     }).join('');
   }
 }
-function viewArchived(id) {
+window.viewArchived = (id) => {
   const s = app.seasons.find(x => x.id === id); if (!s) return;
   currentSeason = s;
   if (confirm('Показать статистику сезона «' + s.name + '»?')) exportStats();
 }
-function deleteArchivedSeason(id) {
-  const s = app.seasons.find(x => x.id === id);
-  if (!s) return;
+window.deleteArchivedSeason = (id) => {
+  const s = app.seasons.find(x => x.id === id); if (!s) return;
   if (!confirm('Удалить сезон «' + s.name + '» из архива безвозвратно?')) return;
   app.seasons = app.seasons.filter(x => x.id !== id);
-  persistApp();
-  renderArchive();
+  persistApp(); renderArchive();
 }
-function deleteArchivedQuick(id) {
+window.deleteArchivedQuick = (id) => {
   if (!app.quickArchive) return;
-  const q = app.quickArchive.find(x => x.id === id);
-  if (!q) return;
+  const q = app.quickArchive.find(x => x.id === id); if (!q) return;
   if (!confirm('Удалить быстрый день ' + formatDateRu(q.date) + ' из архива безвозвратно?')) return;
   app.quickArchive = app.quickArchive.filter(x => x.id !== id);
-  persistApp();
-  renderArchive();
+  persistApp(); renderArchive();
 }
 
-/* ================= ЭКРАН НАСТРОЙКИ ================= */
 let pendingCount = null, twoTeamMode = 'standard', selectedTimeMode = 'time', selectedMinutes = 15;
 function showSetupScreen() {
   document.getElementById('seasonsScreen').classList.add('hidden');
@@ -1427,7 +1418,7 @@ function showSetupScreen() {
   selectTimeMode('time');
   document.getElementById('durValue').value = 15;
 }
-function selectTimeMode(mode) {
+window.selectTimeMode = (mode) => {
   selectedTimeMode = mode;
   document.getElementById('timeModeGame').classList.toggle('selected', mode === 'game');
   document.getElementById('timeModeTime').classList.toggle('selected', mode === 'time');
@@ -1446,18 +1437,18 @@ function selectTimeMode(mode) {
     selectedMinutes = parseInt(input.value, 10) || 15;
   }
 }
-function stepDuration(delta) {
+window.stepDuration = (delta) => {
   const el = document.getElementById('durValue');
   let v = parseInt(el.value, 10) || 1;
   v = Math.max(1, Math.min(120, v + delta));
   el.value = v; selectedMinutes = v;
 }
-function selectCount(n) {
+window.selectCount = (n) => {
   pendingCount = n;
   document.querySelectorAll('.count-btn').forEach(b => b.classList.toggle('selected', +b.dataset.count === n));
   document.getElementById('toNamesBtn').disabled = false;
 }
-function goToNames() {
+window.goToNames = () => {
   if (!pendingCount) return;
   const twoChoice = document.getElementById('twoTeamChoice');
   document.getElementById('nameInputs').innerHTML = '';
@@ -1477,16 +1468,16 @@ function renderNameInputs(useDefaults) {
   }
   container.style.display = (pendingCount === 2 && twoTeamMode === 'standard') ? 'none' : '';
 }
-function chooseTwoTeamMode(mode) { twoTeamMode = mode; updateTwoTeamChoiceUI(); renderNameInputs(mode === 'standard'); }
+window.chooseTwoTeamMode = (mode) => { twoTeamMode = mode; updateTwoTeamChoiceUI(); renderNameInputs(mode === 'standard'); }
 function updateTwoTeamChoiceUI() {
   document.getElementById('choiceStandard').classList.toggle('selected', twoTeamMode === 'standard');
   document.getElementById('choiceCustom').classList.toggle('selected', twoTeamMode === 'custom');
 }
-function backToCount() {
+window.backToCount = () => {
   document.getElementById('step2').classList.add('hidden');
   document.getElementById('step1').classList.remove('hidden');
 }
-function startSeasonPlay() {
+window.startSeasonPlay = () => {
   const names = [];
   if (pendingCount === 2 && twoTeamMode === 'standard') names.push(...DEFAULT_NAMES[2]);
   else {
@@ -1501,27 +1492,20 @@ function startSeasonPlay() {
   const colors = names.map(n => NAME_TO_COLOR[n.trim().toLowerCase()] || null);
   const needIdx = []; colors.forEach((c, i) => { if (!c) needIdx.push(i); });
   const finalize = (finalColors) => {
-    currentSeason.teams = names;
-    currentSeason.colors = finalColors;
+    currentSeason.teams = names; currentSeason.colors = finalColors;
     currentSeason.days = currentSeason.days || [];
     currentSeason.settings.duration = { mode: currentSeason.type, timeMode: selectedTimeMode, minutes, halves: selectedTimeMode === 'time' ? 2 : 1 };
     currentSeason.configured = true;
     if (isQuickMode) {
       const newDay = { id: 'd_' + Date.now(), date: new Date().toISOString().slice(0,10), matches: [] };
-      currentSeason.days.push(newDay);
-      currentDay = newDay;
-      persistApp();
-      showTournamentScreen();
-    } else {
-      persistApp();
-      showDaysScreen();
-    }
+      currentSeason.days.push(newDay); currentDay = newDay;
+      persistApp(); showTournamentScreen();
+    } else { persistApp(); showDaysScreen(); }
   };
   if (needIdx.length > 0) askColors(needIdx, names, colors, finalize);
   else finalize(colors);
 }
 
-/* ================= ЦВЕТА ================= */
 let colorQueue = [], colorResolve = null;
 function askColors(indices, names, colors, done) {
   colorQueue = indices.map(i => ({ idx: i, name: names[i], color: COLOR_PALETTE[(i + 1) % COLOR_PALETTE.length].hex }));
@@ -1556,7 +1540,6 @@ function showNextColorPick() {
   document.getElementById('colorPickBg').classList.add('show');
 }
 
-/* ================= АНИМАЦИЯ ================= */
 let playerAnimId = null, players = [], ball = null, playersFrozen = true;
 function setPlayersFrozen(v) { playersFrozen = !!v; }
 function resetBall() {
@@ -1642,13 +1625,12 @@ function startPlayerAnimation() {
 }
 function stopPlayerAnimation() { if (playerAnimId) { cancelAnimationFrame(playerAnimId); playerAnimId = null; } }
 
-/* ================= ЭКСПОРТ ТАБЛИЦЫ ДНЯ ================= */
-function exportImage() {
+window.exportImage = () => {
   if (!currentDay.matches.length && !confirm('Матчей нет. Сохранить пустую таблицу?')) return;
   document.getElementById('themeBg').classList.add('show');
 }
-function closeTheme() { document.getElementById('themeBg').classList.remove('show'); }
-function doExportTable(theme) { closeTheme(); drawTable(theme); }
+window.closeTheme = () => { document.getElementById('themeBg').classList.remove('show'); }
+window.doExportTable = (theme) => { closeTheme(); drawTable(theme); }
 function drawTable(theme) {
   const stats = computeStandings();
   const P = theme === 'light' ? {
@@ -1740,8 +1722,7 @@ function drawTableBody(ctx, stats, P, PAD, y, TABLE_W, COLW, HDRS, ROW_H, HEAD_H
 }
 function shortName(s) { return s.length > 15 ? s.slice(0,14)+'…' : s; }
 
-/* ================= ЭКСПОРТ ТАБЛИЦЫ СЕЗОНА ================= */
-function exportSeasonTable() {
+window.exportSeasonTable = () => {
   if (!currentSeason.days || !currentSeason.days.length) { alert('Нет дней'); return; }
   document.getElementById('themeBg').classList.add('show');
 }
@@ -1762,20 +1743,19 @@ function computeSeasonStandings() {
   return stats;
 }
 
-/* ================= СТАТИСТИКА СЕЗОНА ================= */
-function exportStats() {
+window.exportStats = () => {
   if (!currentSeason) return;
   document.getElementById('statsThemeBg').classList.add('show');
 }
-function exportStatsQuick() {
+window.exportStatsQuick = () => {
   openQuickGamesScreen();
   const qs = app.seasons.find(x => x.id === QUICK_SEASON_ID);
   if (!qs || !qs.days || !qs.days.length) { alert('Нет данных'); return; }
   currentSeason = qs;
   document.getElementById('statsThemeBg').classList.add('show');
 }
-function closeStatsTheme() { document.getElementById('statsThemeBg').classList.remove('show'); }
-function doExportStats(theme) { closeStatsTheme(); drawStats(theme); }
+window.closeStatsTheme = () => { document.getElementById('statsThemeBg').classList.remove('show'); }
+window.doExportStats = (theme) => { closeStatsTheme(); drawStats(theme); }
 
 function computeSeasonStats() {
   const s = currentSeason;
@@ -1983,9 +1963,10 @@ function fallbackDownload(dataUrl, fileName) {
   document.body.appendChild(a); a.click(); document.body.removeChild(a);
 }
 
-/* ================= СТАРТ ================= */
-init();
-function init() {
+function initAppUI() {
+  if (!uiInitialized) {
+    uiInitialized = true;
+  }
   if (app.currentSeasonId) {
     const s = app.seasons.find(x => x.id === app.currentSeasonId);
     if (s && s.status !== 'archived') {
