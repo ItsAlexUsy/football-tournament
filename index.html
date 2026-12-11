@@ -151,14 +151,14 @@
   .tab-btn { flex:1; padding:10px; background:#1c2a1c; border:2px solid #3a4a3a; color:#eee; border-radius:10px; cursor:pointer; font-size:14px; font-weight:bold; margin:0; }
   .tab-btn.selected { background:#2e7d32; border-color:#7CFC00; color:#fff; }
   
-  .sync-badge { position:fixed; top:10px; right:10px; background:#00897b; color:#fff; padding:6px 12px; border-radius:20px; font-size:12px; font-weight:bold; z-index:200; display:none; box-shadow:0 2px 6px rgba(0,0,0,0.4); }
+  /* Улучшенный бейдж для ошибок */
+  .sync-badge { position:fixed; top:10px; left:50%; transform:translateX(-50%); background:#00897b; color:#fff; padding:8px 16px; border-radius:20px; font-size:13px; font-weight:bold; z-index:999; display:none; box-shadow:0 4px 12px rgba(0,0,0,0.6); text-align:center; max-width:90%; word-wrap:break-word;}
 </style>
 </head>
 <body>
 
 <div class="sync-badge" id="syncBadge">Синхронизация...</div>
 
-<!-- ЭКРАН АВТОРИЗАЦИИ -->
 <div id="authScreen" class="setup-screen">
   <div class="big-title" style="margin-top:60px;">⚽ Футбол</div>
   <div class="subtitle">Общие данные для всей команды</div>
@@ -172,7 +172,6 @@
   <div id="authError" style="color:#ff5252;text-align:center;font-size:13px;margin-top:10px;"></div>
 </div>
 
-<!-- ОСТАЛЬНЫЕ ЭКРАНЫ -->
 <div id="appContainer" class="hidden">
   <div class="sync-badge" id="codeBadge" style="display:block;background:#e65100;" onclick="copyCode()"></div>
 
@@ -352,7 +351,6 @@
   </div>
 </div>
 
-<!-- МОДАЛКИ -->
 <div class="modal-bg" id="newSeasonBg">
   <div class="modal">
     <h2>Новый сезон</h2>
@@ -582,49 +580,56 @@ window.copyCode = () => {
 };
 
 function initSync() {
-  authError.textContent = "";
+  authError.textContent = "Авторизация в Firebase...";
   authScreen.classList.add('hidden');
   appContainer.classList.remove('hidden');
   codeBadge.textContent = "Код: " + currentTeamCode + " (копировать)";
   
-  teamRef = ref(db, 'teams/' + currentTeamCode);
-  
-  // Слушаем изменения
-  onValue(teamRef, (snapshot) => {
-    if (isSyncing) return; 
-    const data = snapshot.val();
-    if (data) {
-      app = data;
-      if (!app.quickArchive) app.quickArchive = [];
-    } else {
-      if (!app.seasons) app = { seasons: [], quickArchive: [], currentSeasonId: null };
-      saveToCloud();
-    }
-    initAppUI();
+  // Анонимный вход
+  signInAnonymously(auth).then(() => {
+    teamRef = ref(db, 'teams/' + currentTeamCode);
+    
+    onValue(teamRef, (snapshot) => {
+      if (isSyncing) return; 
+      const data = snapshot.val();
+      if (data) {
+        app = data;
+        if (!app.quickArchive) app.quickArchive = [];
+      } else {
+        if (!app.seasons) app = { seasons: [], quickArchive: [], currentSeasonId: null };
+        saveToCloud();
+      }
+      initAppUI();
+    }, (error) => {
+      showSyncBadge("Ошибка чтения: " + error.message, "#c62828", 10000);
+    });
+  }).catch((error) => {
+    showSyncBadge("Ошибка входа: " + error.message, "#c62828", 10000);
+    console.error(error);
   });
 }
 
 function saveToCloud() {
   if (!teamRef) return;
   isSyncing = true;
-  showSyncBadge("Сохранение...", "#00897b");
-  // Отправляем данные в Firebase
+  showSyncBadge("Сохранение...", "#00897b", 0);
+  
   set(teamRef, app).then(() => {
-    showSyncBadge("Сохранено", "#2e7d32");
+    showSyncBadge("Сохранено", "#2e7d32", 2000);
     setTimeout(() => { isSyncing = false; }, 1000);
   }).catch(err => {
+    showSyncBadge("Ошибка записи: " + err.message, "#c62828", 10000);
     console.error(err);
-    showSyncBadge("Ошибка сети!", "#c62828");
     isSyncing = false;
   });
 }
 
-function showSyncBadge(text, color) {
+function showSyncBadge(text, color, timeout) {
   syncBadge.textContent = text;
   syncBadge.style.background = color;
   syncBadge.style.display = 'block';
-  if (text === "Сохранено") {
-    setTimeout(() => { syncBadge.style.display = 'none'; }, 2000);
+  if (timeout > 0) {
+    setTimeout(() => { syncBadge.style.display = 'none'; }, timeout);
   }
 }
 
