@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Турнир</title>
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body { font-family: -apple-system, Arial, sans-serif; margin: 0; padding: 12px; background:#0f1a0f; color:#eee; min-height:100vh; }
+  h1 { color:#7CFC00; font-size: 20px; text-align:center; margin: 5px 0 15px; }
+  .card { background:#1c2a1c; border-radius:12px; padding:12px; margin-bottom:12px; }
+  label { display:block; font-size:13px; color:#aaa; margin-bottom:4px; }
+  input, select, button { width:100%; padding:12px; font-size:16px; border-radius:8px; border:1px solid #3a4a3a; background:#0f1a0f; color:#fff; margin-bottom:10px; }
+  button { background:#2e7d32; border:none; font-weight:bold; cursor:pointer; }
+  button:active { background:#4CAF50; }
+  .goals { display:grid; grid-template-columns: 1fr auto 1fr; gap:6px; align-items:center; }
+  .goals input { text-align:center; font-size:22px; font-weight:bold; margin:0; }
+  .vs { font-size:14px; color:#7CFC00; font-weight:bold; }
+  table { width:100%; border-collapse:collapse; font-size:12px; }
+  th, td { padding:8px 3px; text-align:center; border-bottom:1px solid #2e3e2e; }
+  th { background:#2e7d32; color:#fff; font-size:11px; }
+  td.team { text-align:left; font-weight:bold; color:#7CFC00; max-width:75px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  tr:nth-child(even) td { background:#162216; }
+  .pos1 td { background:#3a3000 !important; }
+  .pos2 td { background:#1a2a3a !important; }
+  .pos3 td { background:#2a1a1a !important; }
+  .pos4 td { background:#2a2a2a !important; }
+  .small { font-size:11px; color:#888; text-align:center; margin-top:10px; }
+  .history { font-size:12px; color:#aaa; margin-top:4px; padding:6px; border-left:3px solid #2e7d32; }
+  .history button { width:auto; padding:4px 8px; font-size:12px; background:#c62828; margin:0 0 0 6px; }
+  .histRow { display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; }
+  .modal-bg { display:none; position:fixed; inset:0; background:rgba(0,0,0,.8); z-index:100; align-items:center; justify-content:center; padding:16px; overflow-y:auto; }
+  .modal-bg.show { display:flex; }
+  .modal { background:#1c2a1c; border-radius:14px; padding:16px; width:100%; max-width:400px; margin:auto; }
+  .modal h2 { color:#7CFC00; font-size:17px; margin:0 0 12px; text-align:center; }
+  .modal .row { display:grid; grid-template-columns:24px 1fr; gap:8px; align-items:center; margin-bottom:10px; }
+  .modal .row span { color:#7CFC00; font-weight:bold; text-align:center; }
+  .modal input { margin:0; }
+  .modal-btns { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:14px; }
+  .modal-btns button { margin:0; }
+  .btn-cancel { background:#444 !important; }
+  .theme-btns { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:14px; }
+  .theme-btns button { margin:0; }
+  .theme-dark { background:#0f1a0f !important; border:2px solid #7CFC00 !important; }
+  .theme-light { background:#f5f5f0 !important; color:#222 !important; border:2px solid #888 !important; }
+
+  /* Экран старта */
+  .setup-screen { max-width: 500px; margin: 0 auto; }
+  .big-title { font-size: 24px; text-align:center; color:#7CFC00; margin: 20px 0 10px; }
+  .subtitle { text-align:center; color:#aaa; font-size:14px; margin-bottom: 20px; }
+  .team-counts { display:grid; grid-template-columns: repeat(3, 1fr); gap:10px; margin-bottom: 16px; }
+  .count-btn { padding: 20px 0; font-size: 28px; font-weight: bold; background:#1c2a1c; border:2px solid #3a4a3a; color:#eee; border-radius:12px; cursor:pointer; transition: 0.15s; margin:0; }
+  .count-btn.selected { background:#2e7d32; border-color:#7CFC00; color:#fff; }
+  .count-btn:active { transform: scale(0.97); }
+  .team-input-row { display:grid; grid-template-columns:28px 1fr; gap:8px; align-items:center; margin-bottom:10px; }
+  .team-input-row span { color:#7CFC00; font-weight:bold; text-align:center; }
+  .team-input-row input { margin:0; }
+  .hidden { display:none !important; }
+</style>
+</head>
+<body>
+
+<!-- ============ ЭКРАН 1 и 2: НАСТРОЙКА ============ -->
+<div id="setupScreen" class="setup-screen">
+  <div class="big-title">⚽ Новый турнир</div>
+  <div class="subtitle">Настройте состав участников</div>
+
+  <!-- Шаг 1: количество команд -->
+  <div id="step1" class="card">
+    <label>Сколько команд играет?</label>
+    <div class="team-counts">
+      <button class="count-btn" data-count="2" onclick="selectCount(2)">2</button>
+      <button class="count-btn" data-count="3" onclick="selectCount(3)">3</button>
+      <button class="count-btn" data-count="4" onclick="selectCount(4)">4</button>
+    </div>
+    <button onclick="goToNames()" id="toNamesBtn" style="background:#2e7d32;" disabled>Далее →</button>
+    <div style="font-size:12px; color:#888; text-align:center; margin-top:8px;">
+      На следующем шаге вы введёте названия команд
+    </div>
+  </div>
+
+  <!-- Шаг 2: названия команд -->
+  <div id="step2" class="card hidden">
+    <label>Названия команд</label>
+    <div id="nameInputs"></div>
+    <div class="modal-btns">
+      <button class="btn-cancel" onclick="backToCount()">← Назад</button>
+      <button onclick="startTournament()">Старт турнира ⚽</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ ЭКРАН 3: ТУРНИР ============ -->
+<div id="tournamentScreen" class="hidden">
+  <h1 id="mainTitle">⚽ Турнир</h1>
+
+  <div class="card">
+    <label>Команда 1</label>
+    <select id="team1"></select>
+    <div class="goals">
+      <input type="number" id="g1" min="0" value="0">
+      <span class="vs">:</span>
+      <input type="number" id="g2" min="0" value="0">
+    </div>
+    <label>Команда 2</label>
+    <select id="team2"></select>
+    <button onclick="addMatch()">➕ Добавить результат</button>
+  </div>
+
+  <div class="card">
+    <table>
+      <thead>
+        <tr>
+          <th style="text-align:left">Команда</th>
+          <th>И</th><th>В</th><th>Н</th><th>П</th>
+          <th>Мячи</th><th>РМ</th><th>О</th>
+        </tr>
+      </thead>
+      <tbody id="standings"></tbody>
+    </table>
+    <div class="small">И — игры · В — победы · Н — ничьи · П — поражения<br>Мячи — забито–пропущено · РМ — разница мячей · О — очки</div>
+  </div>
+
+  <div class="card">
+    <div style="font-size:13px; color:#7CFC00; font-weight:bold; margin-bottom:8px;">История матчей</div>
+    <div id="history"></div>
+  </div>
+
+  <div class="card">
+    <button onclick="exportImage()" style="background:#00897b;">📸 Сохранить как картинку</button>
+    <button onclick="openSettings()" style="background:#1565c0;">⚙️ Заголовок и дата</button>
+    <button onclick="openEditTeams()" style="background:#1565c0;">✏️ Редактировать команды</button>
+    <button onclick="newTournament()" style="background:#e65100;">🔄 Новый турнир</button>
+    <button onclick="resetAll()" style="background:#c62828;">🗑 Сбросить матчи</button>
+  </div>
+</div>
+
+<!-- Модалка настроек -->
+<div class="modal-bg" id="settingsBg">
+  <div class="modal">
+    <h2>Заголовок и дата</h2>
+    <label>Заголовок турнира</label>
+    <input type="text" id="editTitle" maxlength="60" placeholder="Турнир">
+    <label>Дата турнира</label>
+    <input type="date" id="editDate">
+    <div class="modal-btns">
+      <button class="btn-cancel" onclick="closeSettings()">Отмена</button>
+      <button onclick="saveSettings()">Сохранить</button>
+    </div>
+  </div>
+</div>
+
+<!-- Модалка редактирования команд -->
+<div class="modal-bg" id="teamsBg">
+  <div class="modal">
+    <h2>Названия команд</h2>
+    <div id="editNameInputs"></div>
+    <div class="modal-btns">
+      <button class="btn-cancel" onclick="closeEditTeams()">Отмена</button>
+      <button onclick="saveTeams()">Сохранить</button>
+    </div>
+  </div>
+</div>
+
+<!-- Модалка выбора темы -->
+<div class="modal-bg" id="themeBg">
+  <div class="modal">
+    <h2>Тема картинки</h2>
+    <p style="font-size:13px;color:#aaa;text-align:center;margin:0 0 8px;">Выберите оформление отчёта</p>
+    <div class="theme-btns">
+      <button class="theme-dark" onclick="doExport('dark')">🌙 Тёмная</button>
+      <button class="theme-light" onclick="doExport('light')">☀️ Светлая</button>
+    </div>
+    <div class="modal-btns" style="margin-top:12px;">
+      <button class="btn-cancel" style="grid-column:1/-1;" onclick="closeTheme()">Отмена</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const STATE_KEY = 'tr_state_v2';
+
+// ---------- Глобальное состояние ----------
+let state = JSON.parse(localStorage.getItem(STATE_KEY) || 'null');
+/*
+{
+  teams: ['A','B','C'],
+  matches: [{t1,t2,g1,g2}],
+  settings: { title, date },
+  configured: true/false
+}
+*/
+
+let pendingCount = null; // выбранное кол-во команд на шаге 1
+
+function persist() {
+  localStorage.setItem(STATE_KEY, JSON.stringify(state));
+}
+
+// ---------- Инициализация ----------
+function init() {
+  if (state && state.configured && state.teams && state.teams.length >= 2) {
+    // есть сохранённый турнир — сразу показываем
+    showTournamentScreen();
+  } else {
+    // первый запуск — экран настройки
+    showSetupScreen();
+  }
+}
+
+// ---------- Экраны ----------
+function showSetupScreen() {
+  document.getElementById('setupScreen').classList.remove('hidden');
+  document.getElementById('tournamentScreen').classList.add('hidden');
+  // сброс шагов
+  document.getElementById('step1').classList.remove('hidden');
+  document.getElementById('step2').classList.add('hidden');
+  pendingCount = null;
+  document.querySelectorAll('.count-btn').forEach(b => b.classList.remove('selected'));
+  document.getElementById('toNamesBtn').disabled = true;
+}
+
+function showTournamentScreen() {
+  document.getElementById('setupScreen').classList.add('hidden');
+  document.getElementById('tournamentScreen').classList.remove('hidden');
+  applySettingsToUI();
+  fillSelects();
+  render();
+}
+
+// ---------- Шаг 1: количество ----------
+function selectCount(n) {
+  pendingCount = n;
+  document.querySelectorAll('.count-btn').forEach(b => {
+    b.classList.toggle('selected', +b.dataset.count === n);
+  });
+  document.getElementById('toNamesBtn').disabled = false;
+}
+
+function goToNames() {
+  if (!pendingCount) return;
+  // строим поля для названий
+  const container = document.getElementById('nameInputs');
+  container.innerHTML = '';
+  const defaultNames = {
+    2: ['Команда 1', 'Команда 2'],
+    3: ['Команда 1', 'Команда 2', 'Команда 3'],
+    4: ['Команда 1', 'Команда 2', 'Команда 3', 'Команда 4']
+  };
+  for (let i = 0; i < pendingCount; i++) {
+    const div = document.createElement('div');
+    div.className = 'team-input-row';
+    div.innerHTML = `<span>${i+1}</span>
+      <input type="text" id="newTeam${i}" maxlength="20" value="${defaultNames[pendingCount][i]}">`;
+    container.appendChild(div);
+  }
+  document.getElementById('step1').classList.add('hidden');
+  document.getElementById('step2').classList.remove('hidden');
+}
+
+function backToCount() {
+  document.getElementById('step2').classList.add('hidden');
+  document.getElementById('step1').classList.remove('hidden');
+}
+
+// ---------- Шаг 2 → старт турнира ----------
+function startTournament() {
+  const names = [];
+  for (let i = 0; i < pendingCount; i++) {
+    const v = document.getElementById('newTeam' + i).value.trim();
+    if (!v) { alert(`Название команды ${i+1} не может быть пустым`); return; }
+    names.push(v);
+  }
+  if (new Set(names.map(x => x.toLowerCase())).size !== names.length) {
+    alert('Названия команд должны быть разными'); return;
+  }
+  state = {
+    teams: names,
+    matches: [],
+    settings: {
+      title: 'Турнир ' + names.length + ' команд',
+      date: new Date().toISOString().slice(0,10)
+    },
+    configured: true
+  };
+  persist();
+  showTournamentScreen();
+}
+
+// ---------- Новый турнир ----------
+function newTournament() {
+  if (!confirm('Начать новый турнир? Текущие матчи будут удалены.')) return;
+  state = null;
+  localStorage.removeItem(STATE_KEY);
+  showSetupScreen();
+}
+
+// ---------- Названия и настройки ----------
+function applySettingsToUI() {
+  document.getElementById('mainTitle').textContent = '⚽ ' + state.settings.title;
+  document.title = state.settings.title;
+}
+
+// ---------- Селекты ----------
+function fillSelects() {
+  const t = state.teams;
+  ['team1','team2'].forEach(id => {
+    const sel = document.getElementById(id);
+    sel.innerHTML = t.map((name,i) => `<option value="${i}">${name}</option>`).join('');
+  });
+  document.getElementById('team2').selectedIndex = 1;
+}
+
+// ---------- Добавление матча ----------
+function addMatch() {
+  const t1 = +document.getElementById('team1').value;
+  const t2 = +document.getElementById('team2').value;
+  const g1 = Math.max(0, +document.getElementById('g1').value || 0);
+  const g2 = Math.max(0, +document.getElementById('g2').value || 0);
+  if (t1 === t2) { alert('Выберите две разные команды!'); return; }
+  state.matches.push({ t1, t2, g1, g2 });
+  persist();
+  document.getElementById('g1').value = 0;
+  document.getElementById('g2').value = 0;
+  render();
+}
+
+// ---------- Таблица ----------
+function computeStandings() {
+  const stats = state.teams.map((name,i) => ({
+    name, idx:i, games:0, w:0, d:0, l:0, gf:0, ga:0, gd:0, pts:0
+  }));
+  state.matches.forEach(m => {
+    const a = stats[m.t1], b = stats[m.t2];
+    a.games++; b.games++;
+    a.gf += m.g1; a.ga += m.g2;
+    b.gf += m.g2; b.ga += m.g1;
+    if (m.g1 > m.g2) { a.w++; b.l++; a.pts += 3; }
+    else if (m.g1 < m.g2) { b.w++; a.l++; b.pts += 3; }
+    else { a.d++; b.d++; a.pts++; b.pts++; }
+  });
+  stats.forEach(s => { s.gd = s.gf - s.ga; });
+  stats.sort((x,y) =>
+    y.pts - x.pts || y.gd - x.gd || y.gf - x.gf || x.name.localeCompare(y.name)
+  );
+  return stats;
+}
+
+function render() {
+  const stats = computeStandings();
+  const tbody = document.getElementById('standings');
+  tbody.innerHTML = stats.map((s,i) => {
+    const gdClass = s.gd > 0 ? 'color:#7CFC00;' : (s.gd < 0 ? 'color:#ff6b6b;' : '');
+    const gdText = s.gd > 0 ? '+' + s.gd : s.gd;
+    const posClass = 'pos' + Math.min(i+1, 4);
+    return `
+    <tr class="${posClass}">
+      <td class="team">${s.name}</td>
+      <td>${s.games}</td>
+      <td>${s.w}</td>
+      <td>${s.d}</td>
+      <td>${s.l}</td>
+      <td>${s.gf}–${s.ga}</td>
+      <td style="${gdClass}font-weight:bold;">${gdText}</td>
+      <td style="font-weight:bold;color:#7CFC00;">${s.pts}</td>
+    </tr>`;
+  }).join('');
+
+  const hist = document.getElementById('history');
+  if (!state.matches.length) {
+    hist.innerHTML = '<div style="color:#888;font-size:12px;">Матчей пока нет</div>';
+  } else {
+    hist.innerHTML = state.matches.map((m,i) => `
+      <div class="histRow">
+        <div class="history">
+          ${state.teams[m.t1]} <b>${m.g1} : ${m.g2}</b> ${state.teams[m.t2]}
+        </div>
+        <button onclick="delMatch(${i})">✕</button>
+      </div>`).join('');
+  }
+}
+
+function delMatch(i) {
+  if (!confirm('Удалить этот матч?')) return;
+  state.matches.splice(i,1);
+  persist(); render();
+}
+
+// ---------- Настройки ----------
+function openSettings() {
+  document.getElementById('editTitle').value = state.settings.title;
+  document.getElementById('editDate').value = state.settings.date || '';
+  document.getElementById('settingsBg').classList.add('show');
+}
+function closeSettings() { document.getElementById('settingsBg').classList.remove('show'); }
+function saveSettings() {
+  const t = document.getElementById('editTitle').value.trim();
+  if (!t) { alert('Заголовок не может быть пустым'); return; }
+  state.settings.title = t;
+  state.settings.date = document.getElementById('editDate').value;
+  persist();
+  applySettingsToUI();
+  closeSettings();
+}
+
+// ---------- Редактирование команд ----------
+function openEditTeams() {
+  const container = document.getElementById('editNameInputs');
+  container.innerHTML = '';
+  state.teams.forEach((name,i) => {
+    const div = document.createElement('div');
+    div.className = 'row';
+    div.innerHTML = `<span>${i+1}</span>
+      <input type="text" id="editName${i}" maxlength="20" value="${name}">`;
+    container.appendChild(div);
+  });
+  document.getElementById('teamsBg').classList.add('show');
+}
+function closeEditTeams() { document.getElementById('teamsBg').classList.remove('show'); }
+function saveTeams() {
+  const names = [];
+  for (let i = 0; i < state.teams.length; i++) {
+    const v = document.getElementById('editName' + i).value.trim();
+    if (!v) { alert('Название не может быть пустым'); return; }
+    names.push(v);
+  }
+  if (new Set(names.map(x => x.toLowerCase())).size !== names.length) {
+    alert('Названия должны быть разными'); return;
+  }
+  state.teams = names;
+  persist();
+  closeEditTeams();
+  fillSelects();
+  render();
+}
+
+function resetAll() {
+  if (!confirm('Сбросить все матчи? (Команды и настройки останутся)')) return;
+  state.matches = [];
+  persist(); render();
+}
+
+// ---------- Экспорт ----------
+function exportImage() {
+  if (!state.matches.length && !confirm('Матчей нет. Сохранить пустую таблицу?')) return;
+  document.getElementById('themeBg').classList.add('show');
+}
+function closeTheme() { document.getElementById('themeBg').classList.remove('show'); }
+function doExport(theme) { closeTheme(); drawAndExport(theme); }
+
+function drawAndExport(theme) {
+  const stats = computeStandings();
+  const P = theme === 'light' ? {
+    bg:'#f5f5f0', title:'#1a5d1a', subtitle:'#555', headBg:'#2e7d32', headText:'#fff',
+    rowBg:[ '#e8f5e9','#f0f7f0','#fdecea','#eeeeea' ],
+    text:'#222', teamText:'#1a5d1a', gdPos:'#1a7d1a', gdNeg:'#c62828', gdZero:'#555',
+    pts:'#1a5d1a', border:'#ccc', histBg:'#eeeeea', histBar:'#2e7d32',
+    histText:'#333', histScore:'#1a5d1a', histTitle:'#1a5d1a'
+  } : {
+    bg:'#0f1a0f', title:'#7CFC00', subtitle:'#aaa', headBg:'#2e7d32', headText:'#fff',
+    rowBg:[ '#3a3000','#1a2a3a','#2a1a1a','#2a2a2a' ],
+    text:'#eee', teamText:'#7CFC00', gdPos:'#7CFC00', gdNeg:'#ff6b6b', gdZero:'#eee',
+    pts:'#7CFC00', border:'#2e3e2e', histBg:'#1c2a1c', histBar:'#2e7d32',
+    histText:'#ddd', histScore:'#7CFC00', histTitle:'#7CFC00'
+  };
+
+  const PAD = 24, ROW_H = 40, HEAD_H = 46, TITLE_H = 46, SUBTITLE_H = 28;
+  const HDRS = ['Команда','И','В','Н','П','Мячи','РМ','О'];
+  const COLW = [200, 44, 44, 44, 44, 90, 64, 60];
+  const TABLE_W = COLW.reduce((a,b)=>a+b,0);
+  const HIST_TITLE_H = 38, HIST_ROW_H = 30;
+  const histRows = state.matches.length;
+  const histBlockH = histRows ? (HIST_TITLE_H + histRows * HIST_ROW_H + 16) : 0;
+  const W = TABLE_W + PAD * 2;
+  const H = PAD * 2 + TITLE_H + SUBTITLE_H + HEAD_H + ROW_H * stats.length + histBlockH;
+
+  const canvas = document.createElement('canvas');
+  const DPR = 2;
+  canvas.width = W * DPR; canvas.height = H * DPR;
+  const ctx = canvas.getContext('2d');
+  ctx.scale(DPR, DPR);
+  ctx.fillStyle = P.bg; ctx.fillRect(0, 0, W, H);
+
+  let y = PAD;
+  ctx.fillStyle = P.title; ctx.font = 'bold 26px Arial';
+  ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+  ctx.fillText('⚽ ' + state.settings.title, PAD, y + TITLE_H/2);
+  y += TITLE_H;
+
+  const dateStr = state.settings.date ? formatDateRu(state.settings.date) : '';
+  if (dateStr) {
+    ctx.fillStyle = P.subtitle; ctx.font = '15px Arial';
+    ctx.fillText('Дата: ' + dateStr, PAD, y + SUBTITLE_H/2 - 4);
+  }
+  y += SUBTITLE_H;
+
+  ctx.fillStyle = P.headBg; ctx.fillRect(PAD, y, TABLE_W, HEAD_H);
+  ctx.fillStyle = P.headText; ctx.font = 'bold 15px Arial';
+  drawHeaderRow(ctx, HDRS, COLW, PAD, y, HEAD_H);
+  y += HEAD_H;
+
+  stats.forEach((s, i) => {
+    ctx.fillStyle = P.rowBg[Math.min(i, 3)];
+    ctx.fillRect(PAD, y, TABLE_W, ROW_H);
+    ctx.strokeStyle = P.border; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(PAD, y + ROW_H); ctx.lineTo(PAD + TABLE_W, y + ROW_H); ctx.stroke();
+
+    const gdText = s.gd > 0 ? '+' + s.gd : String(s.gd);
+    const gdColor = s.gd > 0 ? P.gdPos : s.gd < 0 ? P.gdNeg : P.gdZero;
+    const cells = [
+      { text:s.name, align:'left', color:P.teamText, bold:true },
+      { text:String(s.games), color:P.text },
+      { text:String(s.w), color:P.text },
+      { text:String(s.d), color:P.text },
+      { text:String(s.l), color:P.text },
+      { text:`${s.gf}–${s.ga}`, color:P.text },
+      { text:gdText, bold:true, color:gdColor },
+      { text:String(s.pts), bold:true, color:P.pts }
+    ];
+    drawCells(ctx, cells, COLW, PAD, y, ROW_H);
+    y += ROW_H;
+  });
+
+  if (histRows) {
+    y += 12;
+    ctx.fillStyle = P.histTitle; ctx.font = 'bold 16px Arial';
+    ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+    ctx.fillText('История матчей', PAD, y + HIST_TITLE_H/2);
+    y += HIST_TITLE_H;
+
+    state.matches.forEach(m => {
+      ctx.fillStyle = P.histBg; ctx.fillRect(PAD, y, TABLE_W, HIST_ROW_H - 2);
+      ctx.fillStyle = P.histBar; ctx.fillRect(PAD, y, 4, HIST_ROW_H - 2);
+      const midY = y + (HIST_ROW_H-2)/2;
+      ctx.fillStyle = P.histText; ctx.font = '14px Arial';
+      ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+      ctx.fillText(trunc(state.teams[m.t1], 14), PAD + 14, midY);
+      ctx.fillStyle = P.histScore; ctx.font = 'bold 14px Arial';
+      ctx.textAlign = 'center';
+      ctx.fillText(`${m.g1} : ${m.g2}`, PAD + TABLE_W/2, midY);
+      ctx.fillStyle = P.histText; ctx.font = '14px Arial';
+      ctx.textAlign = 'right';
+      ctx.fillText(trunc(state.teams[m.t2], 14), PAD + TABLE_W - 10, midY);
+      y += HIST_ROW_H;
+    });
+  }
+
+  const dataUrl = canvas.toDataURL('image/png');
+  downloadOrShare(dataUrl, theme);
+}
+
+function drawHeaderRow(ctx, headers, widths, x0, y0, h) {
+  let x = x0;
+  headers.forEach((txt, i) => {
+    ctx.textAlign = i === 0 ? 'left' : 'center';
+    const cx = i === 0 ? x + 10 : x + widths[i]/2;
+    ctx.fillText(txt, cx, y0 + h/2);
+    x += widths[i];
+  });
+}
+function drawCells(ctx, cells, widths, x0, y0, h) {
+  let x = x0;
+  cells.forEach((c, i) => {
+    ctx.font = (c.bold ? 'bold ' : '') + '16px Arial';
+    ctx.fillStyle = c.color || '#eee';
+    if (c.align === 'left') { ctx.textAlign='left'; ctx.fillText(trunc(c.text,16), x + 10, y0 + h/2); }
+    else { ctx.textAlign='center'; ctx.fillText(c.text, x + widths[i]/2, y0 + h/2); }
+    x += widths[i];
+  });
+}
+function trunc(str, n) { str = String(str); return str.length > n ? str.slice(0, n - 1) + '…' : str; }
+function formatDateRu(iso) { if (!iso) return ''; const [y,m,d] = iso.split('-'); return `${d}.${m}.${y}`; }
+
+function downloadOrShare(dataUrl, theme) {
+  const fileName = `tournament_${theme}_${state.settings.date || new Date().toISOString().slice(0,10)}.png`;
+  fetch(dataUrl).then(r => r.blob()).then(blob => {
+    const file = new File([blob], fileName, { type: 'image/png' });
+    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+      navigator.share({
+        files: [file],
+        title: state.settings.title,
+        text: `Итоги: ${state.settings.title}${state.settings.date ? ' · ' + formatDateRu(state.settings.date) : ''}`
+      }).catch(() => fallbackDownload(dataUrl, fileName));
+    } else {
+      fallbackDownload(dataUrl, fileName);
+    }
+  }).catch(() => fallbackDownload(dataUrl, fileName));
+}
+function fallbackDownload(dataUrl, fileName) {
+  const a = document.createElement('a');
+  a.href = dataUrl; a.download = fileName;
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+}
+
+// ---------- Старт ----------
+init();
+</script>
+</body>
+</html>
