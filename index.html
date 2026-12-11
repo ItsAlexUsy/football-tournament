@@ -151,13 +151,14 @@
   .tab-btn { flex:1; padding:10px; background:#1c2a1c; border:2px solid #3a4a3a; color:#eee; border-radius:10px; cursor:pointer; font-size:14px; font-weight:bold; margin:0; }
   .tab-btn.selected { background:#2e7d32; border-color:#7CFC00; color:#fff; }
   
-  /* Улучшенный бейдж для ошибок */
-  .sync-badge { position:fixed; top:10px; left:50%; transform:translateX(-50%); background:#00897b; color:#fff; padding:8px 16px; border-radius:20px; font-size:13px; font-weight:bold; z-index:999; display:none; box-shadow:0 4px 12px rgba(0,0,0,0.6); text-align:center; max-width:90%; word-wrap:break-word;}
+  .sync-badge { position:fixed; top:60px; left:50%; transform:translateX(-50%); background:#00897b; color:#fff; padding:8px 16px; border-radius:20px; font-size:13px; font-weight:bold; z-index:999; display:none; box-shadow:0 4px 12px rgba(0,0,0,0.6); text-align:center; max-width:90%; word-wrap:break-word;}
+  .debug-btn { position:fixed; bottom:10px; right:10px; background:#333; color:#fff; border:none; padding:5px 10px; font-size:10px; border-radius:4px; z-index:1000; opacity:0.5; cursor:pointer;}
 </style>
 </head>
 <body>
 
 <div class="sync-badge" id="syncBadge">Синхронизация...</div>
+<button class="debug-btn" onclick="showLog()">📋 Лог</button>
 
 <div id="authScreen" class="setup-screen">
   <div class="big-title" style="margin-top:60px;">⚽ Футбол</div>
@@ -173,7 +174,7 @@
 </div>
 
 <div id="appContainer" class="hidden">
-  <div class="sync-badge" id="codeBadge" style="display:block;background:#e65100;" onclick="copyCode()"></div>
+  <div class="sync-badge" id="codeBadge" style="display:block;background:#e65100; top:10px;" onclick="copyCode()"></div>
 
   <div id="seasonsScreen" class="seasons-screen">
     <div class="seasons-header">
@@ -351,187 +352,25 @@
   </div>
 </div>
 
-<div class="modal-bg" id="newSeasonBg">
-  <div class="modal">
-    <h2>Новый сезон</h2>
-    <label>Название сезона</label>
-    <input type="text" id="nsName" maxlength="60" placeholder="Например, Лето 2026">
-    <label>Тип сезона</label>
-    <div class="mode-switch" style="margin-bottom:10px;">
-      <button class="mode-btn selected" id="nsTypeTraining" onclick="selectNewSeasonType('training')">🏃 Тренировка</button>
-      <button class="mode-btn" id="nsTypeTournament" onclick="selectNewSeasonType('tournament')">🏆 Турнир</button>
-    </div>
-    <label>Дата начала</label>
-    <input type="date" id="nsDate">
-    <div class="modal-btns">
-      <button class="btn-cancel" onclick="closeNewSeasonModal()">Отмена</button>
-      <button onclick="createSeason()">Создать</button>
-    </div>
-  </div>
-</div>
-
-<div class="modal-bg" id="quickDayTypeBg">
-  <div class="modal">
-    <h2>⚡ Быстрый день</h2>
-    <label>Тип</label>
-    <div class="mode-switch" style="margin-bottom:10px;">
-      <button class="mode-btn selected" id="qdtTraining" onclick="selectQuickDayType('training')">🏃 Тренировка</button>
-      <button class="mode-btn" id="qdtTournament" onclick="selectQuickDayType('tournament')">🏆 Турнир</button>
-    </div>
-    <div class="modal-btns">
-      <button class="btn-cancel" onclick="closeQuickDayType()">Отмена</button>
-      <button onclick="confirmQuickDayType()">Далее →</button>
-    </div>
-  </div>
-</div>
-
-<div class="modal-bg" id="newDayBg">
-  <div class="modal">
-    <h2>Новый день</h2>
-    <label>Дата</label>
-    <input type="date" id="ndDate">
-    <div class="modal-btns">
-      <button class="btn-cancel" onclick="closeNewDayModal()">Отмена</button>
-      <button onclick="createDay()">Создать</button>
-    </div>
-  </div>
-</div>
-
-<div class="modal-bg" id="dayMenuBg">
-  <div class="modal">
-    <h2>День</h2>
-    <div style="display:flex; flex-direction:column; gap:8px;">
-      <button onclick="openDayFromMenu()" style="background:#2e7d32;">✏️ Открыть</button>
-      <button class="btn-red" onclick="deleteDayFromMenu()">🗑 Удалить</button>
-      <button class="btn-cancel" onclick="closeDayMenu()">Отмена</button>
-    </div>
-  </div>
-</div>
-
-<div class="modal-bg" id="seasonMenuBg">
-  <div class="modal">
-    <h2 id="seasonMenuTitle">Сезон</h2>
-    <div style="display:flex; flex-direction:column; gap:8px;">
-      <button onclick="menuFinishSeason()" id="menuFinishBtn" style="background:#e65100;">🏁 Завершить сезон</button>
-      <button onclick="menuStats()" style="background:#00897b;">📊 Статистика</button>
-      <button onclick="menuArchive()" class="btn-blue" id="menuArchiveBtn">🗄 Добавить в архив</button>
-      <button onclick="menuDelete()" class="btn-red">🗑 Удалить</button>
-      <button onclick="closeSeasonMenu()" class="btn-cancel">Отмена</button>
-    </div>
-  </div>
-</div>
-
-<div class="modal-bg" id="quickArchiveBg">
-  <div class="modal">
-    <h2 id="quickArchiveTitle">Быстрый день</h2>
-    <div style="display:flex; flex-direction:column; gap:8px;">
-      <button onclick="archiveQuickDay()" class="btn-blue">🗄 Завершить и в архив</button>
-      <button class="btn-red" onclick="deleteQuickDay()">🗑 Удалить</button>
-      <button class="btn-cancel" onclick="closeQuickArchive()">Отмена</button>
-    </div>
-  </div>
-</div>
-
-<div class="modal-bg" id="teamPickBg">
-  <div class="modal">
-    <h2 id="teamPickTitle">Выберите команду</h2>
-    <div id="teamPickList"></div>
-    <div class="modal-btns">
-      <button class="btn-cancel" style="grid-column:1/-1;" onclick="closeTeamPick()">Отмена</button>
-    </div>
-  </div>
-</div>
-
-<div class="modal-bg" id="colorPickBg">
-  <div class="modal">
-    <h2>Цвет команды</h2>
-    <div id="colorPickContent"></div>
-  </div>
-</div>
-
-<div class="modal-bg" id="settingsBg">
-  <div class="modal">
-    <h2>Заголовок и дата</h2>
-    <label>Заголовок</label>
-    <input type="text" id="editTitle" maxlength="60">
-    <label>Дата</label>
-    <input type="date" id="editDate">
-    <div class="modal-btns">
-      <button class="btn-cancel" onclick="closeSettings()">Отмена</button>
-      <button onclick="saveSettings()">Сохранить</button>
-    </div>
-  </div>
-</div>
-
-<div class="modal-bg" id="teamsBg">
-  <div class="modal">
-    <h2>Команды и цвета</h2>
-    <div id="editNameInputs"></div>
-    <div class="modal-btns">
-      <button class="btn-cancel" onclick="closeEditTeams()">Отмена</button>
-      <button onclick="saveTeams()">Сохранить</button>
-    </div>
-  </div>
-</div>
-
-<div class="modal-bg" id="themeBg">
-  <div class="modal">
-    <h2>Тема таблицы</h2>
-    <div class="theme-btns">
-      <button class="theme-dark" onclick="doExportTable('dark')">🌙 Тёмная</button>
-      <button class="theme-light" onclick="doExportTable('light')">☀️ Светлая</button>
-    </div>
-    <div class="modal-btns" style="margin-top:12px;">
-      <button class="btn-cancel" style="grid-column:1/-1;" onclick="closeTheme()">Отмена</button>
-    </div>
-  </div>
-</div>
-
-<div class="modal-bg" id="statsThemeBg">
-  <div class="modal">
-    <h2>Тема статистики</h2>
-    <div class="theme-btns">
-      <button class="theme-dark" onclick="doExportStats('dark')">🌙 Тёмная</button>
-      <button class="theme-light" onclick="doExportStats('light')">☀️ Светлая</button>
-    </div>
-    <div class="modal-btns" style="margin-top:12px;">
-      <button class="btn-cancel" style="grid-column:1/-1;" onclick="closeStatsTheme()">Отмена</button>
-    </div>
-  </div>
-</div>
-
-<div class="modal-bg" id="eventBg">
-  <div class="modal">
-    <h2 id="eventTitle">⚽ Гол</h2>
-    <label>Команда</label>
-    <select id="evTeam"></select>
-    <label>Фамилия <span style="color:#888;font-weight:normal;">(необязательно)</span></label>
-    <input type="text" id="evName" maxlength="30" placeholder="необязательно">
-    <label>Номер <span style="color:#888;font-weight:normal;">(необязательно)</span></label>
-    <input type="number" id="evNum" min="0" max="99" placeholder="необязательно">
-    <label>Время <span style="color:#888;font-weight:normal;">(необязательно)</span></label>
-    <input type="text" id="evTime" maxlength="10" placeholder="необязательно">
-    <div class="modal-btns">
-      <button class="btn-cancel" onclick="closeEventModal()">Отмена</button>
-      <button onclick="saveEvent()">Подтвердить</button>
-    </div>
-  </div>
-</div>
-
-<div class="modal-bg" id="eventActionBg">
-  <div class="modal">
-    <h2>Действие</h2>
-    <div class="modal-btns" style="grid-template-columns:1fr;gap:8px;">
-      <button onclick="editEventAction()">✏️ Редактировать</button>
-      <button class="btn-red" onclick="deleteEventAction()">🗑 Удалить</button>
-      <button class="btn-cancel" onclick="closeEventAction()">Отмена</button>
-    </div>
-  </div>
-</div>
+<!-- МОДАЛКИ (без изменений, они скрыты в конце) -->
+<div class="modal-bg" id="newSeasonBg"><div class="modal"><h2>Новый сезон</h2><label>Название сезона</label><input type="text" id="nsName" maxlength="60" placeholder="Например, Лето 2026"><label>Тип сезона</label><div class="mode-switch" style="margin-bottom:10px;"><button class="mode-btn selected" id="nsTypeTraining" onclick="selectNewSeasonType('training')">🏃 Тренировка</button><button class="mode-btn" id="nsTypeTournament" onclick="selectNewSeasonType('tournament')">🏆 Турнир</button></div><label>Дата начала</label><input type="date" id="nsDate"><div class="modal-btns"><button class="btn-cancel" onclick="closeNewSeasonModal()">Отмена</button><button onclick="createSeason()">Создать</button></div></div></div>
+<div class="modal-bg" id="quickDayTypeBg"><div class="modal"><h2>⚡ Быстрый день</h2><label>Тип</label><div class="mode-switch" style="margin-bottom:10px;"><button class="mode-btn selected" id="qdtTraining" onclick="selectQuickDayType('training')">🏃 Тренировка</button><button class="mode-btn" id="qdtTournament" onclick="selectQuickDayType('tournament')">🏆 Турнир</button></div><div class="modal-btns"><button class="btn-cancel" onclick="closeQuickDayType()">Отмена</button><button onclick="confirmQuickDayType()">Далее →</button></div></div></div>
+<div class="modal-bg" id="newDayBg"><div class="modal"><h2>Новый день</h2><label>Дата</label><input type="date" id="ndDate"><div class="modal-btns"><button class="btn-cancel" onclick="closeNewDayModal()">Отмена</button><button onclick="createDay()">Создать</button></div></div></div>
+<div class="modal-bg" id="dayMenuBg"><div class="modal"><h2>День</h2><div style="display:flex; flex-direction:column; gap:8px;"><button onclick="openDayFromMenu()" style="background:#2e7d32;">✏️ Открыть</button><button class="btn-red" onclick="deleteDayFromMenu()">🗑 Удалить</button><button class="btn-cancel" onclick="closeDayMenu()">Отмена</button></div></div></div>
+<div class="modal-bg" id="seasonMenuBg"><div class="modal"><h2 id="seasonMenuTitle">Сезон</h2><div style="display:flex; flex-direction:column; gap:8px;"><button onclick="menuFinishSeason()" id="menuFinishBtn" style="background:#e65100;">🏁 Завершить сезон</button><button onclick="menuStats()" style="background:#00897b;">📊 Статистика</button><button onclick="menuArchive()" class="btn-blue" id="menuArchiveBtn">🗄 Добавить в архив</button><button onclick="menuDelete()" class="btn-red">🗑 Удалить</button><button onclick="closeSeasonMenu()" class="btn-cancel">Отмена</button></div></div></div>
+<div class="modal-bg" id="quickArchiveBg"><div class="modal"><h2 id="quickArchiveTitle">Быстрый день</h2><div style="display:flex; flex-direction:column; gap:8px;"><button onclick="archiveQuickDay()" class="btn-blue">🗄 Завершить и в архив</button><button class="btn-red" onclick="deleteQuickDay()">🗑 Удалить</button><button class="btn-cancel" onclick="closeQuickArchive()">Отмена</button></div></div></div>
+<div class="modal-bg" id="teamPickBg"><div class="modal"><h2 id="teamPickTitle">Выберите команду</h2><div id="teamPickList"></div><div class="modal-btns"><button class="btn-cancel" style="grid-column:1/-1;" onclick="closeTeamPick()">Отмена</button></div></div></div>
+<div class="modal-bg" id="colorPickBg"><div class="modal"><h2>Цвет команды</h2><div id="colorPickContent"></div></div></div>
+<div class="modal-bg" id="settingsBg"><div class="modal"><h2>Заголовок и дата</h2><label>Заголовок</label><input type="text" id="editTitle" maxlength="60"><label>Дата</label><input type="date" id="editDate"><div class="modal-btns"><button class="btn-cancel" onclick="closeSettings()">Отмена</button><button onclick="saveSettings()">Сохранить</button></div></div></div>
+<div class="modal-bg" id="teamsBg"><div class="modal"><h2>Команды и цвета</h2><div id="editNameInputs"></div><div class="modal-btns"><button class="btn-cancel" onclick="closeEditTeams()">Отмена</button><button onclick="saveTeams()">Сохранить</button></div></div></div>
+<div class="modal-bg" id="themeBg"><div class="modal"><h2>Тема таблицы</h2><div class="theme-btns"><button class="theme-dark" onclick="doExportTable('dark')">🌙 Тёмная</button><button class="theme-light" onclick="doExportTable('light')">☀️ Светлая</button></div><div class="modal-btns" style="margin-top:12px;"><button class="btn-cancel" style="grid-column:1/-1;" onclick="closeTheme()">Отмена</button></div></div></div>
+<div class="modal-bg" id="statsThemeBg"><div class="modal"><h2>Тема статистики</h2><div class="theme-btns"><button class="theme-dark" onclick="doExportStats('dark')">🌙 Тёмная</button><button class="theme-light" onclick="doExportStats('light')">☀️ Светлая</button></div><div class="modal-btns" style="margin-top:12px;"><button class="btn-cancel" style="grid-column:1/-1;" onclick="closeStatsTheme()">Отмена</button></div></div></div>
+<div class="modal-bg" id="eventBg"><div class="modal"><h2 id="eventTitle">⚽ Гол</h2><label>Команда</label><select id="evTeam"></select><label>Фамилия <span style="color:#888;font-weight:normal;">(необязательно)</span></label><input type="text" id="evName" maxlength="30" placeholder="необязательно"><label>Номер <span style="color:#888;font-weight:normal;">(необязательно)</span></label><input type="number" id="evNum" min="0" max="99" placeholder="необязательно"><label>Время <span style="color:#888;font-weight:normal;">(необязательно)</span></label><input type="text" id="evTime" maxlength="10" placeholder="необязательно"><div class="modal-btns"><button class="btn-cancel" onclick="closeEventModal()">Отмена</button><button onclick="saveEvent()">Подтвердить</button></div></div></div>
+<div class="modal-bg" id="eventActionBg"><div class="modal"><h2>Действие</h2><div class="modal-btns" style="grid-template-columns:1fr;gap:8px;"><button onclick="editEventAction()">✏️ Редактировать</button><button class="btn-red" onclick="deleteEventAction()">🗑 Удалить</button><button class="btn-cancel" onclick="closeEventAction()">Отмена</button></div></div></div>
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-app.js";
-import { getAuth, signInAnonymously, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-auth.js";
+import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-auth.js";
 import { getDatabase, ref, onValue, set } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-database.js";
 
 const firebaseConfig = {
@@ -551,6 +390,16 @@ const db = getDatabase(fbApp);
 let currentTeamCode = null;
 let teamRef = null;
 let isSyncing = false;
+let logMessages = [];
+
+window.showLog = () => {
+  alert("Лог событий:\n\n" + logMessages.join("\n"));
+};
+
+function log(msg) {
+  console.log(msg);
+  logMessages.push(new Date().toLocaleTimeString() + ": " + msg);
+}
 
 const authScreen = document.getElementById('authScreen');
 const appContainer = document.getElementById('appContainer');
@@ -579,34 +428,45 @@ window.copyCode = () => {
   alert("Код команды скопирован: " + currentTeamCode);
 };
 
-function initSync() {
-  authError.textContent = "Авторизация в Firebase...";
-  authScreen.classList.add('hidden');
-  appContainer.classList.remove('hidden');
-  codeBadge.textContent = "Код: " + currentTeamCode + " (копировать)";
-  
-  // Анонимный вход
-  signInAnonymously(auth).then(() => {
+async function initSync() {
+  log("Попытка входа...");
+  showSyncBadge("Вход в Firebase...", "#00897b", 0);
+  try {
+    await signInAnonymously(auth);
+    log("Вход успешен. Подключение к базе...");
+    
+    authScreen.classList.add('hidden');
+    appContainer.classList.remove('hidden');
+    codeBadge.textContent = "Код: " + currentTeamCode + " (копировать)";
+    showSyncBadge("Подключение к базе...", "#00897b", 0);
+
     teamRef = ref(db, 'teams/' + currentTeamCode);
     
     onValue(teamRef, (snapshot) => {
       if (isSyncing) return; 
+      log("Данные получены из Firebase");
       const data = snapshot.val();
       if (data) {
         app = data;
         if (!app.quickArchive) app.quickArchive = [];
       } else {
+        log("База пуста, создаем новую структуру");
         if (!app.seasons) app = { seasons: [], quickArchive: [], currentSeasonId: null };
         saveToCloud();
       }
       initAppUI();
+      showSyncBadge("Синхронизировано", "#2e7d32", 2000);
     }, (error) => {
+      log("Ошибка чтения: " + error.message);
       showSyncBadge("Ошибка чтения: " + error.message, "#c62828", 10000);
     });
-  }).catch((error) => {
+  } catch (error) {
+    log("Ошибка входа: " + error.message);
     showSyncBadge("Ошибка входа: " + error.message, "#c62828", 10000);
-    console.error(error);
-  });
+    authError.textContent = "Ошибка входа: " + error.message;
+    authScreen.classList.remove('hidden');
+    appContainer.classList.add('hidden');
+  }
 }
 
 function saveToCloud() {
@@ -615,11 +475,12 @@ function saveToCloud() {
   showSyncBadge("Сохранение...", "#00897b", 0);
   
   set(teamRef, app).then(() => {
+    log("Данные успешно сохранены");
     showSyncBadge("Сохранено", "#2e7d32", 2000);
     setTimeout(() => { isSyncing = false; }, 1000);
   }).catch(err => {
+    log("Ошибка записи: " + err.message);
     showSyncBadge("Ошибка записи: " + err.message, "#c62828", 10000);
-    console.error(err);
     isSyncing = false;
   });
 }
