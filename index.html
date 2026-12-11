@@ -60,9 +60,12 @@
   .seasons-screen { max-width: 600px; margin: 0 auto; position: relative; padding-bottom: 140px; }
   .seasons-header { display:flex; justify-content:space-between; align-items:center; margin-bottom: 16px; gap: 8px; }
   .seasons-title { font-size: 20px; color:#7CFC00; font-weight: bold; flex: 1; }
-  .header-btns { display: flex; gap: 8px; flex-shrink: 0; }
+  .header-btns { display: flex; gap: 8px; flex-shrink: 0; align-items: center; }
   .add-season-btn { width: 44px; height: 44px; border-radius: 50%; background: #2e7d32; color:#fff; font-size: 26px; padding:0; margin:0; border:none; cursor:pointer; display:flex; align-items:center; justify-content:center; box-shadow: 0 2px 8px rgba(46,125,50,.5); }
   .quick-day-btn { width: 44px; height: 44px; border-radius: 50%; background: #e65100; color:#fff; font-size: 20px; padding:0; margin:0; border:none; cursor:pointer; display:flex; align-items:center; justify-content:center; box-shadow: 0 2px 8px rgba(230,81,0,.5); }
+  
+  .code-key-btn { height: 44px; padding: 0 12px; border-radius: 22px; background: #1565c0; color: #fff; font-size: 14px; font-weight: bold; margin:0; border:none; cursor:pointer; display:flex; align-items:center; justify-content:center; box-shadow: 0 2px 8px rgba(21,101,192,.5); }
+
   .season-card { background:#1c2a1c; border-radius:12px; padding:12px 14px; margin-bottom:10px; border-left: 4px solid #7CFC00; position: relative; }
   .season-card.archived { border-left-color: #555; opacity: 0.85; }
   .season-card.finished { border-left-color: #FFD93D; }
@@ -74,7 +77,6 @@
   .season-card:active { background: #223a22; }
   .bottom-btns { position: fixed; bottom: 16px; left: 0; right: 0; display: flex; gap: 12px; justify-content: center; z-index: 50; padding: 0 16px; }
   .fab-btn { height: 52px; padding: 0 16px; border-radius: 26px; color:#fff; border:none; cursor:pointer; display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 14px; font-weight: bold; box-shadow: 0 4px 12px rgba(0,0,0,.5); }
-  .fab-quick { background: #e65100; }
   .fab-archive { background: #1565c0; }
   .empty-state { text-align:center; color:#666; padding: 40px 20px; font-size: 14px; }
 
@@ -152,17 +154,75 @@
   .tab-btn.selected { background:#2e7d32; border-color:#7CFC00; color:#fff; }
   
   .sync-badge { position:fixed; top:10px; left:50%; transform:translateX(-50%); background:#00897b; color:#fff; padding:8px 16px; border-radius:20px; font-size:13px; font-weight:bold; z-index:999; display:none; box-shadow:0 4px 12px rgba(0,0,0,0.6); text-align:center; max-width:90%; word-wrap:break-word;}
-  
-  /* Новая кнопка "Код" */
-  .key-btn { position:fixed; bottom:10px; left:10px; background:#1565c0; color:#fff; border:none; padding:10px 16px; font-size:14px; font-weight:bold; border-radius:20px; z-index:1000; cursor:pointer; box-shadow:0 2px 6px rgba(0,0,0,0.5); }
+
+  /* --- СТИЛИ ДЛЯ ЗАСТАВКИ --- */
+  #splashScreen {
+    position: fixed;
+    inset: 0;
+    background: #000;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 1s ease-in-out;
+  }
+  .splash-content {
+    opacity: 0;
+    transform: scale(0.9);
+    transition: opacity 1.5s ease-in-out, transform 1.5s ease-in-out;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 80%;
+    max-width: 400px;
+  }
+  .splash-content.visible {
+    opacity: 1;
+    transform: scale(1);
+  }
+  .splash-logo {
+    width: 100%;
+    height: auto;
+    border-radius: 20px;
+    margin-bottom: 30px;
+  }
+  .loader-bar {
+    width: 100%;
+    height: 4px;
+    background: rgba(124, 252, 0, 0.2);
+    border-radius: 2px;
+    overflow: hidden;
+    position: relative;
+  }
+  .loader-progress {
+    position: absolute;
+    left: 0;
+    top: 0;
+    height: 100%;
+    width: 0%;
+    background: #7CFC00;
+    box-shadow: 0 0 10px #7CFC00;
+    transition: width 0.1s linear;
+  }
 </style>
 </head>
 <body>
 
-<div class="sync-badge" id="syncBadge">Синхронизация...</div>
-<button class="key-btn" id="keyBtn" onclick="showTeamCode()" style="display:none;">🔑 Код</button>
+<!-- ЗАСТАВКА -->
+<div id="splashScreen">
+  <div class="splash-content" id="splashContent">
+    <!-- Логотип встроен в base64 -->
+    <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/4gHYSUNDX1BST0ZJTEUAAQEAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADb/2wBDABQODxIPDRQSEBIXFRQYHjIhHhwcHj0sLiQySUBMS0dARkVQWnNiUFVtVkVGZIhlbXd7gYKBTmCNl4x9lnN+gXz/2wBDARUXFx4aHjshITt8U0ZTfHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHz/wAARCAGQAZADASIAAhEBAxEB/8QAGgABAAMBAQEAAAAAAAAAAAAAAAIDBAEFBv/EADQQAAICAQMDAwIEBQQDAQAAAAABAgMRBBIhMUFRBRNhInEUgZGhBjJCscEjUtHwFTPhYv/EABkBAQEBAQEBAAAAAAAAAAAAAAABAgMEBf/EACQRAQEAAgICAQUBAQEAAAAAAAABAhEDIRIxQQQiUWFxE4Ey/9oADAMBAAIRAxEAPwD2QAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAf//Z" alt="Football training manager" class="splash-logo">
+    <div class="loader-bar">
+      <div class="loader-progress" id="loaderProgress"></div>
+    </div>
+  </div>
+</div>
 
-<div id="authScreen" class="setup-screen">
+<div class="sync-badge" id="syncBadge">Синхронизация...</div>
+
+<div id="authScreen" class="setup-screen" style="display:none;">
   <div class="big-title" style="margin-top:60px;">⚽ Футбол</div>
   <div class="subtitle">Общие данные для всей команды</div>
   <div class="card">
@@ -180,13 +240,12 @@
     <div class="seasons-header">
       <div class="seasons-title">📚 Мои сезоны</div>
       <div class="header-btns">
-        <button class="quick-day-btn" onclick="openQuickDayType()" title="Быстрый день">⚡</button>
+        <button class="code-key-btn" id="keyBtn" onclick="showTeamCode()">🔑 Код</button>
         <button class="add-season-btn" onclick="openNewSeasonModal()" title="Новый сезон">+</button>
       </div>
     </div>
     <div id="seasonsList"></div>
     <div class="bottom-btns">
-      <button class="fab-btn fab-quick" onclick="openQuickGamesScreen()">⚡ Быстрые</button>
       <button class="fab-btn fab-archive" onclick="openArchive()">🗄 Архив</button>
     </div>
   </div>
@@ -399,7 +458,31 @@ const appContainer = document.getElementById('appContainer');
 const authError = document.getElementById('authError');
 const joinCodeInput = document.getElementById('joinCodeInput');
 const syncBadge = document.getElementById('syncBadge');
-const keyBtn = document.getElementById('keyBtn');
+
+// --- ЛОГИКА ЗАСТАВКИ ---
+window.addEventListener('load', () => {
+  const splash = document.getElementById('splashScreen');
+  const splashContent = document.getElementById('splashContent');
+  const loaderProgress = document.getElementById('loaderProgress');
+
+  // 1. Появление из темноты
+  setTimeout(() => {
+    splashContent.classList.add('visible');
+    // 2. Имитация загрузки
+    setTimeout(() => {
+      loaderProgress.style.width = '100%';
+    }, 100);
+  }, 100);
+
+  // 3. Исчезновение и показ экрана входа
+  setTimeout(() => {
+    splash.style.opacity = '0';
+    setTimeout(() => {
+      splash.style.display = 'none';
+      authScreen.style.display = 'block';
+    }, 1000); // Ждем завершения CSS-перехода
+  }, 3000);
+});
 
 window.joinTeam = () => {
   const code = joinCodeInput.value.trim().toUpperCase();
@@ -422,7 +505,6 @@ async function initSync() {
     await signInAnonymously(auth);
     authScreen.classList.add('hidden');
     appContainer.classList.remove('hidden');
-    keyBtn.style.display = 'block';
     showSyncBadge("Загрузка...", "#00897b", 0);
 
     teamRef = ref(db, 'teams/' + currentTeamCode);
