@@ -75,12 +75,15 @@
   .season-menu-btn { position: absolute; top: 10px; right: 10px; width: 32px; height: 32px; background: transparent; border: none; color:#7CFC00; font-size: 20px; padding:0; margin:0; cursor:pointer; z-index: 3; }
   .season-menu-btn.archive-del { color:#ff5252; font-size:18px; }
   .season-card:active { background: #223a22; }
-  .bottom-btns { position: fixed; bottom: 16px; left: 0; right: 0; display: flex; gap: 8px; justify-content: center; z-index: 50; padding: 0 16px; flex-wrap: wrap; }
-  .fab-btn { height: 48px; padding: 0 12px; border-radius: 24px; color:#fff; border:none; cursor:pointer; display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 13px; font-weight: bold; box-shadow: 0 4px 12px rgba(0,0,0,.5); }
+  
+  /* Кнопки внизу в сетке 2x2 */
+  .bottom-btns { position: fixed; bottom: 16px; left: 0; right: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; z-index: 50; padding: 0 16px; }
+  .fab-btn { height: 48px; border-radius: 12px; color:#fff; border:none; cursor:pointer; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: bold; box-shadow: 0 4px 12px rgba(0,0,0,.5); margin:0; }
   .fab-quick { background: #e65100; }
   .fab-archive { background: #1565c0; }
   .fab-save { background: #2e7d32; }
   .fab-load { background: #8e24aa; }
+  
   .empty-state { text-align:center; color:#666; padding: 40px 20px; font-size: 14px; }
 
   .setup-screen { max-width: 500px; margin: 0 auto; }
@@ -229,7 +232,7 @@
       <div class="loader-progress" id="loaderProgress"></div>
     </div>
   </div>
-  <div class="version-text">v14</div>
+  <div class="version-text">v15</div>
 </div>
 
 <div class="sync-badge" id="syncBadge">Синхронизация...</div>
@@ -432,7 +435,7 @@
 <div class="modal-bg" id="quickDayTypeBg"><div class="modal"><h2>⚡ Быстрый день</h2><label>Тип</label><div class="mode-switch" style="margin-bottom:10px;"><button class="mode-btn selected" id="qdtTraining" onclick="selectQuickDayType('training')">🏃 Тренировка</button><button class="mode-btn" id="qdtTournament" onclick="selectQuickDayType('tournament')">🏆 Турнир</button></div><div class="modal-btns"><button class="btn-cancel" onclick="closeQuickDayType()">Отмена</button><button onclick="confirmQuickDayType()">Далее →</button></div></div></div>
 <div class="modal-bg" id="newDayBg"><div class="modal"><h2>Новый день</h2><label>Дата</label><input type="date" id="ndDate"><div class="modal-btns"><button class="btn-cancel" onclick="closeNewDayModal()">Отмена</button><button onclick="createDay()">Создать</button></div></div></div>
 <div class="modal-bg" id="dayMenuBg"><div class="modal"><h2>День</h2><div style="display:flex; flex-direction:column; gap:8px;"><button onclick="openDayFromMenu()" style="background:#2e7d32;">✏️ Открыть</button><button class="btn-red" onclick="deleteDayFromMenu()">🗑 Удалить</button><button class="btn-cancel" onclick="closeDayMenu()">Отмена</button></div></div></div>
-<div class="modal-bg" id="seasonMenuBg"><div class="modal"><h2 id="seasonMenuTitle">Сезон</h2><div style="display:flex; flex-direction:column; gap:8px;"><button onclick="menuFinishSeason()" id="menuFinishBtn" style="background:#e65100;">🏁 Завершить сезон</button><button onclick="menuStats()" style="background:#00897b;">📊 Статистика</button><button onclick="menuArchive()" class="btn-blue" id="menuArchiveBtn">🗄 Добавить в архив</button><button onclick="menuDelete()" class="btn-red">🗑 Удалить</button><button onclick="closeSeasonMenu()" class="btn-cancel">Отмена</button></div></div></div>
+<div class="modal-bg" id="seasonMenuBg"><div class="modal"><h2 id="seasonMenuTitle">Сезон</h2><div style="display:flex; flex-direction:column; gap:8px;"><button onclick="menuFinishSeason()" id="menuFinishBtn" style="background:#e65100;">🏁 Завершить сезон</button><button onclick="menuStats()" style="background:#00897b;">📊 Статистика</button><button onclick="menuArchive()" class="btn-blue" id="menuArchiveBtn">🗄 Добавить в архив</button><button onclick="menuDelete()" class="btn-red">🗑 Удалить</button><button class="btn-cancel" onclick="closeSeasonMenu()">Отмена</button></div></div></div>
 <div class="modal-bg" id="quickArchiveBg"><div class="modal"><h2 id="quickArchiveTitle">Быстрый день</h2><div style="display:flex; flex-direction:column; gap:8px;"><button onclick="archiveQuickDay()" class="btn-blue">🗄 Завершить и в архив</button><button class="btn-red" onclick="deleteQuickDay()">🗑 Удалить</button><button class="btn-cancel" onclick="closeQuickArchive()">Отмена</button></div></div></div>
 <div class="modal-bg" id="teamPickBg"><div class="modal"><h2 id="teamPickTitle">Выберите команду</h2><div id="teamPickList"></div><div class="modal-btns"><button class="btn-cancel" style="grid-column:1/-1;" onclick="closeTeamPick()">Отмена</button></div></div></div>
 <div class="modal-bg" id="colorPickBg"><div class="modal"><h2>Цвет команды</h2><div id="colorPickContent"></div></div></div>
@@ -459,7 +462,7 @@
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-app.js";
 import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-auth.js";
-import { getDatabase, ref, onValue, set } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-database.js";
+import { getDatabase, ref, onValue, set, get } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-database.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyAIRKEP1mKT69L4fc69GuHfeqRY4-xujqM",
@@ -479,6 +482,7 @@ let currentTeamCode = null;
 let teamRef = null;
 let isSyncing = false;
 let offlineMode = false;
+let offlineName = localStorage.getItem('last_offline_name');
 
 window.showTeamCode = () => {
   if (offlineMode) { alert("Вы в офлайн-режиме. Код не используется."); return; }
@@ -545,11 +549,14 @@ window.createTeam = () => {
 };
 
 window.enterOffline = () => {
-  const name = prompt("Введите ваше имя (для офлайн-режима):");
-  if (!name) return;
+  if (!offlineName) {
+    offlineName = prompt("Введите ваше имя (для офлайн-режима):");
+    if (!offlineName) return;
+    localStorage.setItem('last_offline_name', offlineName);
+  }
   offlineMode = true;
   currentTeamCode = null;
-  const saved = localStorage.getItem('offline_data_' + name);
+  const saved = localStorage.getItem('offline_data_' + offlineName);
   if (saved) {
     app = JSON.parse(saved);
   } else {
@@ -559,7 +566,7 @@ window.enterOffline = () => {
   appContainer.classList.remove('hidden');
   if (offlineMode) document.getElementById('keyBtn').style.display = 'none';
   initAppUI();
-  showSyncBadge("Офлайн-режим", "#8e24aa", 3000);
+  showSyncBadge("Офлайн-режим (" + offlineName + ")", "#8e24aa", 3000);
 };
 
 async function initSync() {
@@ -572,32 +579,32 @@ async function initSync() {
 
     teamRef = ref(db, 'teams/' + currentTeamCode);
     
-    onValue(teamRef, (snapshot) => {
-      if (isSyncing) return; 
-      const data = snapshot.val();
-      if (data) {
-        app = data;
-        if (!app.quickArchive) app.quickArchive = [];
-      } else {
-        if (!app.seasons) app = { seasons: [], quickArchive: [], currentSeasonId: null };
-        saveToCloud();
-      }
-      initAppUI();
-      showSyncBadge("Готово", "#2e7d32", 1500);
-    }, (error) => {
-      showSyncBadge("Ошибка доступа к базе", "#c62828", 10000);
-    });
+    // Используем get с таймаутом вместо onValue для надежности
+    const snapshot = await Promise.race([
+      get(teamRef),
+      new Promise((_, reject) => setTimeout(() => reject(new Error("Таймаут")), 5000))
+    ]);
+    
+    const data = snapshot.val();
+    if (data) {
+      app = data;
+      if (!app.quickArchive) app.quickArchive = [];
+    } else {
+      app = { seasons: [], quickArchive: [], currentSeasonId: null };
+      saveToCloud();
+    }
+    initAppUI();
+    showSyncBadge("Готово", "#2e7d32", 1500);
   } catch (error) {
-    showSyncBadge("Ошибка входа", "#c62828", 10000);
+    console.error(error);
+    showSyncBadge("Ошибка подключения к серверу", "#c62828", 10000);
     authError.textContent = "Ошибка: " + error.message;
   }
 }
 
 window.forceSave = () => {
   if (offlineMode) {
-    const name = prompt("Введите ваше имя (для сохранения):");
-    if (!name) return;
-    localStorage.setItem('offline_data_' + name, JSON.stringify(app));
+    localStorage.setItem('offline_data_' + offlineName, JSON.stringify(app));
     showSyncBadge("Сохранено локально!", "#2e7d32", 2000);
   } else {
     if (!teamRef) { showSyncBadge("Ошибка: нет подключения", "#c62828", 3000); return; }
@@ -607,9 +614,7 @@ window.forceSave = () => {
 
 window.forceLoad = () => {
   if (offlineMode) {
-    const name = prompt("Введите ваше имя для загрузки:");
-    if (!name) return;
-    const saved = localStorage.getItem('offline_data_' + name);
+    const saved = localStorage.getItem('offline_data_' + offlineName);
     if (saved) {
       app = JSON.parse(saved);
       initAppUI();
@@ -620,8 +625,7 @@ window.forceLoad = () => {
   } else {
     if (!teamRef) return;
     showSyncBadge("Загрузка с сервера...", "#00897b", 0);
-    const fetchRef = ref(db, 'teams/' + currentTeamCode);
-    onValue(fetchRef, (snapshot) => {
+    get(teamRef).then((snapshot) => {
       const data = snapshot.val();
       if (data) {
         app = data;
@@ -631,15 +635,16 @@ window.forceLoad = () => {
       }
       initAppUI();
       showSyncBadge("Загружено!", "#2e7d32", 1500);
-    }, { onlyOnce: true });
+    }).catch((error) => {
+      showSyncBadge("Ошибка загрузки", "#c62828", 5000);
+    });
   }
 };
 
 function saveToCloud() {
   if (offlineMode) {
-    const name = prompt("Введите имя для сохранения:");
-    if (name) {
-      localStorage.setItem('offline_data_' + name, JSON.stringify(app));
+    if (offlineName) {
+      localStorage.setItem('offline_data_' + offlineName, JSON.stringify(app));
       showSyncBadge("Сохранено локально", "#2e7d32", 1500);
     }
     return;
