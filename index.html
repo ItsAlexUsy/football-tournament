@@ -232,7 +232,7 @@
       <div class="loader-progress" id="loaderProgress"></div>
     </div>
   </div>
-  <div class="version-text">v15</div>
+  <div class="version-text">v16</div>
 </div>
 
 <div class="sync-badge" id="syncBadge">Синхронизация...</div>
@@ -579,10 +579,10 @@ async function initSync() {
 
     teamRef = ref(db, 'teams/' + currentTeamCode);
     
-    // Используем get с таймаутом вместо onValue для надежности
+    // Ждем ответа с таймаутом 5 секунд
     const snapshot = await Promise.race([
       get(teamRef),
-      new Promise((_, reject) => setTimeout(() => reject(new Error("Таймаут")), 5000))
+      new Promise((_, reject) => setTimeout(() => reject(new Error("Таймаут подключения")), 5000))
     ]);
     
     const data = snapshot.val();
@@ -597,7 +597,7 @@ async function initSync() {
     showSyncBadge("Готово", "#2e7d32", 1500);
   } catch (error) {
     console.error(error);
-    showSyncBadge("Ошибка подключения к серверу", "#c62828", 10000);
+    showSyncBadge("Ошибка: " + error.message, "#c62828", 10000);
     authError.textContent = "Ошибка: " + error.message;
   }
 }
