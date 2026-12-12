@@ -774,7 +774,10 @@ window.openQuickGamesScreen = () => {
   document.getElementById('seasonsScreen').classList.add('hidden');
   document.getElementById('archiveScreen').classList.add('hidden');
   document.getElementById('daysScreen').classList.add('hidden');
+  document.getElementById('tournamentScreen').classList.add('hidden');
+  document.getElementById('setupScreen').classList.add('hidden');
   document.getElementById('quickGamesScreen').classList.remove('hidden');
+  
   if (!qs || !qs.days || !qs.days.length) {
     document.getElementById('quickGamesInfo').textContent = 'Пока нет быстрых дней. Нажмите + вверху.';
     document.getElementById('quickGamesList').innerHTML = '';
@@ -960,7 +963,15 @@ function applyHeader() {
   let timeStr = d.timeMode === 'game' ? `Игра: ${d.minutes} мин` : `Тайм: ${d.minutes} мин × ${d.halves||2}`;
   let statusStr = currentSeason.status === 'finished' ? ' · 🏁 ЗАВЕРШЁН' : '';
   document.getElementById('mainMeta').textContent = (isQuickMode ? '⚡ ' : '') + timeStr + statusStr;
-  document.getElementById('backFromDayBtn').textContent = isQuickMode ? '← К быстрым' : '← К дням';
+  
+  // Кнопка возврата
+  const backBtn = document.getElementById('backFromDayBtn');
+  backBtn.textContent = isQuickMode ? '← К быстрым' : '← К дням';
+  backBtn.onclick = () => {
+    currentDay = null;
+    if (isQuickMode) openQuickGamesScreen();
+    else showDaysScreen();
+  };
 }
 window.backFromDay = () => {
   currentDay = null;
