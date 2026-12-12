@@ -77,6 +77,7 @@
   .season-card:active { background: #223a22; }
   .bottom-btns { position: fixed; bottom: 16px; left: 0; right: 0; display: flex; gap: 12px; justify-content: center; z-index: 50; padding: 0 16px; }
   .fab-btn { height: 52px; padding: 0 16px; border-radius: 26px; color:#fff; border:none; cursor:pointer; display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 14px; font-weight: bold; box-shadow: 0 4px 12px rgba(0,0,0,.5); }
+  .fab-quick { background: #e65100; }
   .fab-archive { background: #1565c0; }
   .empty-state { text-align:center; color:#666; padding: 40px 20px; font-size: 14px; }
 
@@ -212,7 +213,6 @@
 <!-- ЗАСТАВКА -->
 <div id="splashScreen">
   <div class="splash-content" id="splashContent">
-    <!-- ССЫЛКА НА ВАШ ФАЙЛ -->
     <img src="logo.png" alt="Football training manager" class="splash-logo">
     <div class="loader-bar">
       <div class="loader-progress" id="loaderProgress"></div>
@@ -246,6 +246,7 @@
     </div>
     <div id="seasonsList"></div>
     <div class="bottom-btns">
+      <button class="fab-btn fab-quick" onclick="openQuickGamesScreen()">⚡ Быстрые</button>
       <button class="fab-btn fab-archive" onclick="openArchive()">🗄 Архив</button>
     </div>
   </div>
@@ -426,6 +427,19 @@
 <div class="modal-bg" id="eventBg"><div class="modal"><h2 id="eventTitle">⚽ Гол</h2><label>Команда</label><select id="evTeam"></select><label>Фамилия <span style="color:#888;font-weight:normal;">(необязательно)</span></label><input type="text" id="evName" maxlength="30" placeholder="необязательно"><label>Номер <span style="color:#888;font-weight:normal;">(необязательно)</span></label><input type="number" id="evNum" min="0" max="99" placeholder="необязательно"><label>Время <span style="color:#888;font-weight:normal;">(необязательно)</span></label><input type="text" id="evTime" maxlength="10" placeholder="необязательно"><div class="modal-btns"><button class="btn-cancel" onclick="closeEventModal()">Отмена</button><button onclick="saveEvent()">Подтвердить</button></div></div></div>
 <div class="modal-bg" id="eventActionBg"><div class="modal"><h2>Действие</h2><div class="modal-btns" style="grid-template-columns:1fr;gap:8px;"><button onclick="editEventAction()">✏️ Редактировать</button><button class="btn-red" onclick="deleteEventAction()">🗑 Удалить</button><button class="btn-cancel" onclick="closeEventAction()">Отмена</button></div></div></div>
 
+<!-- МОДАЛКА ДЛЯ КОДА -->
+<div class="modal-bg" id="codeModalBg">
+  <div class="modal">
+    <h2>Код вашей команды</h2>
+    <p style="text-align:center; font-size:12px; color:#aaa; margin-bottom:10px;">Отправьте этот код друзьям, чтобы они видели ваши матчи.</p>
+    <input type="text" id="teamCodeDisplay" readonly style="text-align:center; font-size:24px; letter-spacing:2px; color:#7CFC00; font-weight:bold; margin-bottom:15px;">
+    <div class="modal-btns">
+      <button class="btn-cancel" onclick="closeCodeModal()">Закрыть</button>
+      <button onclick="copyCode()" style="background:#1565c0;">Скопировать</button>
+    </div>
+  </div>
+</div>
+
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-app.js";
 import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-auth.js";
@@ -450,7 +464,24 @@ let teamRef = null;
 let isSyncing = false;
 
 window.showTeamCode = () => {
-  alert("Код вашей команды: " + currentTeamCode + "\nСкопируйте его, чтобы друзья могли подключиться.");
+  document.getElementById('teamCodeDisplay').value = currentTeamCode;
+  document.getElementById('codeModalBg').classList.add('show');
+};
+
+window.closeCodeModal = () => {
+  document.getElementById('codeModalBg').classList.remove('show');
+};
+
+window.copyCode = () => {
+  const input = document.getElementById('teamCodeDisplay');
+  input.select();
+  input.setSelectionRange(0, 99999);
+  navigator.clipboard.writeText(input.value).then(() => {
+    alert("Код скопирован!");
+  }).catch(() => {
+    document.execCommand('copy');
+    alert("Код скопирован!");
+  });
 };
 
 const authScreen = document.getElementById('authScreen');
@@ -465,22 +496,17 @@ window.addEventListener('load', () => {
   const splashContent = document.getElementById('splashContent');
   const loaderProgress = document.getElementById('loaderProgress');
 
-  // 1. Появление из темноты
   setTimeout(() => {
     splashContent.classList.add('visible');
-    // 2. Имитация загрузки
-    setTimeout(() => {
-      loaderProgress.style.width = '100%';
-    }, 100);
+    setTimeout(() => { loaderProgress.style.width = '100%'; }, 100);
   }, 100);
 
-  // 3. Исчезновение и показ экрана входа
   setTimeout(() => {
     splash.style.opacity = '0';
     setTimeout(() => {
       splash.style.display = 'none';
       authScreen.style.display = 'block';
-    }, 1000); // Ждем завершения CSS-перехода
+    }, 1000);
   }, 3000);
 });
 
