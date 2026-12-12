@@ -206,6 +206,15 @@
     box-shadow: 0 0 10px #7CFC00;
     transition: width 0.1s linear;
   }
+  .version-text {
+    position: absolute;
+    bottom: 20px;
+    color: #555;
+    font-size: 12px;
+    text-align: center;
+    width: 100%;
+    font-family: monospace;
+  }
 </style>
 </head>
 <body>
@@ -218,6 +227,7 @@
       <div class="loader-progress" id="loaderProgress"></div>
     </div>
   </div>
+  <div class="version-text">v12</div>
 </div>
 
 <div class="sync-badge" id="syncBadge">Синхронизация...</div>
@@ -548,10 +558,10 @@ async function initSync() {
       initAppUI();
       showSyncBadge("Готово", "#2e7d32", 1500);
     }, (error) => {
-      showSyncBadge("Ошибка чтения", "#c62828", 5000);
+      showSyncBadge("Ошибка доступа к базе. Проверьте интернет или настройки Firebase.", "#c62828", 10000);
     });
   } catch (error) {
-    showSyncBadge("Ошибка входа", "#c62828", 5000);
+    showSyncBadge("Ошибка входа. Возможно, блокировщик рекламы блокирует Firebase.", "#c62828", 10000);
     authError.textContent = "Ошибка: " + error.message;
   }
 }
@@ -565,7 +575,7 @@ function saveToCloud() {
     showSyncBadge("Сохранено", "#2e7d32", 1500);
     setTimeout(() => { isSyncing = false; }, 1000);
   }).catch(err => {
-    showSyncBadge("Ошибка записи", "#c62828", 5000);
+    showSyncBadge("Ошибка записи. Нет прав или интернета.", "#c62828", 5000);
     isSyncing = false;
   });
 }
