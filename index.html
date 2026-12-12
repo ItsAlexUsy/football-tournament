@@ -75,10 +75,12 @@
   .season-menu-btn { position: absolute; top: 10px; right: 10px; width: 32px; height: 32px; background: transparent; border: none; color:#7CFC00; font-size: 20px; padding:0; margin:0; cursor:pointer; z-index: 3; }
   .season-menu-btn.archive-del { color:#ff5252; font-size:18px; }
   .season-card:active { background: #223a22; }
-  .bottom-btns { position: fixed; bottom: 16px; left: 0; right: 0; display: flex; gap: 12px; justify-content: center; z-index: 50; padding: 0 16px; }
-  .fab-btn { height: 52px; padding: 0 16px; border-radius: 26px; color:#fff; border:none; cursor:pointer; display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 14px; font-weight: bold; box-shadow: 0 4px 12px rgba(0,0,0,.5); }
+  .bottom-btns { position: fixed; bottom: 16px; left: 0; right: 0; display: flex; gap: 8px; justify-content: center; z-index: 50; padding: 0 16px; flex-wrap: wrap; }
+  .fab-btn { height: 48px; padding: 0 12px; border-radius: 24px; color:#fff; border:none; cursor:pointer; display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 13px; font-weight: bold; box-shadow: 0 4px 12px rgba(0,0,0,.5); }
   .fab-quick { background: #e65100; }
   .fab-archive { background: #1565c0; }
+  .fab-save { background: #2e7d32; }
+  .fab-load { background: #8e24aa; }
   .empty-state { text-align:center; color:#666; padding: 40px 20px; font-size: 14px; }
 
   .setup-screen { max-width: 500px; margin: 0 auto; }
@@ -227,7 +229,7 @@
       <div class="loader-progress" id="loaderProgress"></div>
     </div>
   </div>
-  <div class="version-text">v12</div>
+  <div class="version-text">v14</div>
 </div>
 
 <div class="sync-badge" id="syncBadge">Синхронизация...</div>
@@ -241,6 +243,8 @@
     <button onclick="joinTeam()" style="background:#00897b;">Войти по коду</button>
     <div style="text-align:center;margin:15px 0;color:#888;">— или —</div>
     <button onclick="createTeam()">Создать новую команду</button>
+    <div style="text-align:center;margin:15px 0;color:#888;">— или —</div>
+    <button onclick="enterOffline()" style="background:#444;">💾 Офлайн-вход (локально)</button>
   </div>
   <div id="authError" style="color:#ff5252;text-align:center;font-size:13px;margin-top:10px;"></div>
 </div>
@@ -256,6 +260,8 @@
     </div>
     <div id="seasonsList"></div>
     <div class="bottom-btns">
+      <button class="fab-btn fab-save" onclick="forceSave()">📤 Сохранить</button>
+      <button class="fab-btn fab-load" onclick="forceLoad()">📥 Загрузить</button>
       <button class="fab-btn fab-quick" onclick="openQuickGamesScreen()">⚡ Быстрые</button>
       <button class="fab-btn fab-archive" onclick="openArchive()">🗄 Архив</button>
     </div>
@@ -472,8 +478,10 @@ const db = getDatabase(fbApp);
 let currentTeamCode = null;
 let teamRef = null;
 let isSyncing = false;
+let offlineMode = false;
 
 window.showTeamCode = () => {
+  if (offlineMode) { alert("Вы в офлайн-режиме. Код не используется."); return; }
   document.getElementById('teamCodeDisplay').value = currentTeamCode;
   document.getElementById('codeModalBg').classList.add('show');
 };
@@ -500,7 +508,6 @@ const authError = document.getElementById('authError');
 const joinCodeInput = document.getElementById('joinCodeInput');
 const syncBadge = document.getElementById('syncBadge');
 
-// --- ЛОГИКА ЗАСТАВКИ ---
 window.addEventListener('load', () => {
   const splash = document.getElementById('splashScreen');
   const splashContent = document.getElementById('splashContent');
@@ -525,6 +532,7 @@ window.joinTeam = () => {
   if (code.length !== 6) { authError.textContent = "Код должен содержать 6 символов"; return; }
   authError.textContent = "Подключение...";
   currentTeamCode = code;
+  offlineMode = false;
   initSync();
 };
 
@@ -532,7 +540,26 @@ window.createTeam = () => {
   const code = Math.random().toString(36).substring(2, 8).toUpperCase();
   currentTeamCode = code;
   app = { seasons: [], quickArchive: [], currentSeasonId: null };
+  offlineMode = false;
   initSync();
+};
+
+window.enterOffline = () => {
+  const name = prompt("Введите ваше имя (для офлайн-режима):");
+  if (!name) return;
+  offlineMode = true;
+  currentTeamCode = null;
+  const saved = localStorage.getItem('offline_data_' + name);
+  if (saved) {
+    app = JSON.parse(saved);
+  } else {
+    app = { seasons: [], quickArchive: [], currentSeasonId: null };
+  }
+  authScreen.classList.add('hidden');
+  appContainer.classList.remove('hidden');
+  if (offlineMode) document.getElementById('keyBtn').style.display = 'none';
+  initAppUI();
+  showSyncBadge("Офлайн-режим", "#8e24aa", 3000);
 };
 
 async function initSync() {
@@ -558,15 +585,65 @@ async function initSync() {
       initAppUI();
       showSyncBadge("Готово", "#2e7d32", 1500);
     }, (error) => {
-      showSyncBadge("Ошибка доступа к базе. Проверьте интернет или настройки Firebase.", "#c62828", 10000);
+      showSyncBadge("Ошибка доступа к базе", "#c62828", 10000);
     });
   } catch (error) {
-    showSyncBadge("Ошибка входа. Возможно, блокировщик рекламы блокирует Firebase.", "#c62828", 10000);
+    showSyncBadge("Ошибка входа", "#c62828", 10000);
     authError.textContent = "Ошибка: " + error.message;
   }
 }
 
+window.forceSave = () => {
+  if (offlineMode) {
+    const name = prompt("Введите ваше имя (для сохранения):");
+    if (!name) return;
+    localStorage.setItem('offline_data_' + name, JSON.stringify(app));
+    showSyncBadge("Сохранено локально!", "#2e7d32", 2000);
+  } else {
+    if (!teamRef) { showSyncBadge("Ошибка: нет подключения", "#c62828", 3000); return; }
+    saveToCloud();
+  }
+};
+
+window.forceLoad = () => {
+  if (offlineMode) {
+    const name = prompt("Введите ваше имя для загрузки:");
+    if (!name) return;
+    const saved = localStorage.getItem('offline_data_' + name);
+    if (saved) {
+      app = JSON.parse(saved);
+      initAppUI();
+      showSyncBadge("Загружено локально", "#2e7d32", 2000);
+    } else {
+      showSyncBadge("Нет сохранений", "#c62828", 2000);
+    }
+  } else {
+    if (!teamRef) return;
+    showSyncBadge("Загрузка с сервера...", "#00897b", 0);
+    const fetchRef = ref(db, 'teams/' + currentTeamCode);
+    onValue(fetchRef, (snapshot) => {
+      const data = snapshot.val();
+      if (data) {
+        app = data;
+        if (!app.quickArchive) app.quickArchive = [];
+      } else {
+        app = { seasons: [], quickArchive: [], currentSeasonId: null };
+      }
+      initAppUI();
+      showSyncBadge("Загружено!", "#2e7d32", 1500);
+    }, { onlyOnce: true });
+  }
+};
+
 function saveToCloud() {
+  if (offlineMode) {
+    const name = prompt("Введите имя для сохранения:");
+    if (name) {
+      localStorage.setItem('offline_data_' + name, JSON.stringify(app));
+      showSyncBadge("Сохранено локально", "#2e7d32", 1500);
+    }
+    return;
+  }
   if (!teamRef) return;
   isSyncing = true;
   showSyncBadge("Сохранение...", "#00897b", 0);
@@ -575,7 +652,7 @@ function saveToCloud() {
     showSyncBadge("Сохранено", "#2e7d32", 1500);
     setTimeout(() => { isSyncing = false; }, 1000);
   }).catch(err => {
-    showSyncBadge("Ошибка записи. Нет прав или интернета.", "#c62828", 5000);
+    showSyncBadge("Ошибка записи", "#c62828", 5000);
     isSyncing = false;
   });
 }
