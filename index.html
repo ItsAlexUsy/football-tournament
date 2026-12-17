@@ -190,6 +190,32 @@
   .search-season-block { background:#0f1a0f; border:1px solid #2e3e2e; border-radius:8px; padding:8px 10px; margin-bottom:8px; }
   .search-season-block .ss-title { font-size:13px; color:#7CFC00; font-weight:bold; }
   .search-season-block .ss-info { font-size:12px; color:#aaa; margin-top:4px; }
+  #screenFlash {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 9998;
+    opacity: 0;
+  }
+  #screenFlash.flash-warn {
+    animation: flashWarn 200ms ease-out;
+  }
+  #screenFlash.flash-end {
+    animation: flashEnd 750ms ease-out;
+  }
+  @keyframes flashWarn {
+    0% { opacity: 0; box-shadow: inset 0 0 0 0 rgba(255,217,61,0); }
+    30% { opacity: 1; box-shadow: inset 0 0 80px 30px rgba(255,217,61,0.55); }
+    100% { opacity: 0; box-shadow: inset 0 0 0 0 rgba(255,217,61,0); }
+  }
+  @keyframes flashEnd {
+    0% { opacity: 0; box-shadow: inset 0 0 0 0 rgba(255,255,255,0); }
+    20% { opacity: 1; box-shadow: inset 0 0 90px 35px rgba(255,255,255,0.6); }
+    40% { opacity: 0; box-shadow: inset 0 0 0 0 rgba(255,255,255,0); }
+    55% { opacity: 0; box-shadow: inset 0 0 0 0 rgba(255,255,255,0); }
+    75% { opacity: 1; box-shadow: inset 0 0 90px 35px rgba(255,255,255,0.6); }
+    100% { opacity: 0; box-shadow: inset 0 0 0 0 rgba(255,255,255,0); }
+  }
 </style>
 </head>
 <body>
@@ -207,6 +233,7 @@
 
 <div class="sync-badge" id="syncBadge">Синхронизация...</div>
 
+<div id="screenFlash"></div>
 <div id="authScreen" class="setup-screen" style="display:none;">
   <div class="big-title" style="margin-top:60px;">⚽ FTManager</div>
   <div class="subtitle">Общие данные для всей команды</div>
@@ -736,6 +763,69 @@ let currentDay = null;
 let isQuickMode = false;
 let draftEvents = [];
 
+// --- ЗВУКИ, ВИБРАЦИЯ, АНИМАЦИЯ ---
+const SOUND_FILES = {
+  start: 'whistle_start.mp3',
+  beep: 'beep.mp3',
+  warn: 'warn.mp3',
+  end: 'whistle_end.mp3'
+};
+const sounds = {};
+let warnedCurrent = false; // флаг «предупреждение уже было в этом тайме/игре»
+
+function initSounds() {
+  Object.entries(SOUND_FILES).forEach(([key, src]) => {
+    try {
+      const a = new Audio(src);
+      a.preload = 'auto';
+      a.addEventListener('error', () => { /* файла нет — молча */ });
+      sounds[key] = a;
+    } catch(e) { /* ignore */ }
+  });
+}
+function playSound(key) {
+  const a = sounds[key];
+  if (!a) return;
+  try { a.currentTime = 0; a.play().catch(() => {}); } catch(e) {}
+}
+function vibrate(pattern) {
+  if (navigator.vibrate) { try { navigator.vibrate(pattern); } catch(e) {} }
+}
+function flashScreen(kind) {
+  const el = document.getElementById('screenFlash');
+  if (!el) return;
+  el.classList.remove('flash-warn', 'flash-end');
+  // принудительный reflow, чтобы анимация перезапустилась
+  void el.offsetWidth;
+  el.classList.add(kind === 'warn' ? 'flash-warn' : 'flash-end');
+  setTimeout(() => { el.classList.remove('flash-warn', 'flash-end'); }, kind === 'warn' ? 250 : 800);
+}
+
+function soundStart() {
+  playSound('start');
+  const a = sounds.start;
+  let dur = 500;
+  if (a && isFinite(a.duration) && a.duration > 0) dur = Math.round(a.duration * 1000);
+  vibrate(dur);
+}
+function soundBeep() {
+  playSound('beep');
+  vibrate(50);
+}
+function soundWarn() {
+  playSound('warn');
+  vibrate(200);
+  flashScreen('warn');
+}
+function soundEnd() {
+  playSound('end');
+  vibrate([300, 150, 300]);
+  flashScreen('end');
+}
+
+// инициализация при загрузке
+window.addEventListener('load', () => { initSounds(); });
+
 function formatTime(s) { s = Math.max(0,s); const m = Math.floor(s/60); const sec = s%60; return String(m).padStart(2,'0')+':'+String(sec).padStart(2,'0'); }
 let timerRemaining = 0, timerRunning = false, timerPaused = false, timerHalf = 1, timerInterval = null;
 
@@ -744,13 +834,16 @@ function getDurationSettings() {
   if (currentDay && currentDay.duration) return currentDay.duration;
   return (currentSeason && currentSeason.settings && currentSeason.settings.duration) || { timeMode: 'time', minutes: 15, halves: 2 };
 }
+
 function resetTimerToSettings() {
   const d = getDurationSettings();
   timerHalf = 1; timerRunning = false; timerPaused = false;
   timerRemaining = d.minutes * 60;
+  warnedCurrent = false;
   updateTimerDisplay(); updateHalfLabel(); updateTimerButtons(); stopTimerLoop();
   setPlayersFrozen(true); resetBall();
 }
+
 function updateHalfLabel() {
   const el = document.getElementById('halfLabel'); if (!el) return;
   const d = getDurationSettings();
@@ -766,6 +859,7 @@ function updateTimerButtons() {
   else { bPause.textContent = '⏸ Пауза'; bPause.classList.remove('paused'); }
   bPause.disabled = !timerRunning;
 }
+
 function startTimerLoop() {
   stopTimerLoop();
   timerInterval = setInterval(() => {
@@ -773,26 +867,40 @@ function startTimerLoop() {
     timerRemaining--;
     if (timerRemaining <= 0) { timerRemaining = 0; updateTimerDisplay(); onTimerEnd(); return; }
     updateTimerDisplay();
+    // предупреждение за минуту до конца (один раз за тайм/игру)
+    const d = getDurationSettings();
+    const totalSec = (d.minutes || 0) * 60;
+    const minWarn = Math.min(60, Math.floor(totalSec / 2));
+    if (!warnedCurrent && timerRemaining <= 60 && timerRemaining > 0 && d.minutes >= 1) {
+      warnedCurrent = true;
+      soundWarn();
+    }
   }, 1000);
 }
+
 function stopTimerLoop() { if (timerInterval) clearInterval(timerInterval); timerInterval = null; }
 function onTimerEnd() {
   stopTimerLoop(); timerRunning = false; timerPaused = false; updateTimerButtons();
+  soundEnd();
   const d = getDurationSettings();
   if (d.timeMode === 'time') {
     const totalHalves = d.halves || 2;
     if (timerHalf < totalHalves) {
       timerHalf++; timerRemaining = d.minutes * 60;
+      warnedCurrent = false;
       updateHalfLabel(); updateTimerDisplay(); setPlayersFrozen(true); resetBall(); return;
     }
   }
   setPlayersFrozen(true); resetBall();
 }
+
 window.toggleStartStop = () => {
   const d = getDurationSettings();
   if (timerRunning) {
+    // ручной «Стоп» — без звука/вибрации/анимации
     timerRunning = false; timerPaused = false; stopTimerLoop();
     timerHalf = 1; timerRemaining = d.minutes * 60;
+    warnedCurrent = false;
     updateTimerDisplay(); updateHalfLabel(); updateTimerButtons(); setPlayersFrozen(true); resetBall(); return;
   }
   if (timerRemaining <= 0) {
@@ -802,11 +910,16 @@ window.toggleStartStop = () => {
     }
     timerRemaining = d.minutes * 60; updateHalfLabel(); updateTimerDisplay();
   }
+  warnedCurrent = false;
   timerRunning = true; timerPaused = false; updateTimerButtons(); startTimerLoop(); setPlayersFrozen(false);
+  soundStart();
 }
+
 window.togglePause = () => {
   if (!timerRunning) return;
-  timerPaused = !timerPaused; updateTimerButtons(); setPlayersFrozen(timerPaused);
+  timerPaused = !timerPaused;
+  updateTimerButtons(); setPlayersFrozen(timerPaused);
+  soundBeep();
 }
 
 window.showSeasonsScreen = () => {
